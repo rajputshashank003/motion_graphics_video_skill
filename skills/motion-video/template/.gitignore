@@ -4,10 +4,12 @@ out/
 ref/
 capture/test-results/
 scripts/__pycache__/
+.venv/
 # generated; rebuild with the scripts
 public/music.wav
 public/sfx/
 public/voiceover-master.wav
-# files from the skill's own example recording
-public/motion/example.*
+# made from the user's app and voice: may be private, and voices cost credits, so keep your own backup
+public/vo/
+public/motion/
 public/ui/

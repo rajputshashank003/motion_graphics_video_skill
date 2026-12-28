@@ -48,6 +48,12 @@ Background, ink, accent. Type: display, UI, code. What moves how. What it must n
 ## Sound
 Tempo, instruments, where the music stops, which effects, voice and settings.
 
+## Done means
+| # | The user's words | Done when | How I will see it | State |
+|---|---|---|---|---|
+| 1 | "..." | something anyone could check | tool, still or seat | |
+Not wanted: ...
+
 ## Trailer
 The two or three moments, 3-5 s in all.
 

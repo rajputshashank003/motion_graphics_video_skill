@@ -1,0 +1,20 @@
+name: An idea or a lesson
+description: A new style, check, instrument or step, or something you learned while making a film
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What were you trying to make, and what got in the way?
+      description: Please leave out private names and unreleased material.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations: { required: true }
+  - type: dropdown
+    id: send
+    attributes:
+      label: Would you like to open the pull request?
+      options: ["Yes", "Yes, with some help", "No, but please take the idea"]

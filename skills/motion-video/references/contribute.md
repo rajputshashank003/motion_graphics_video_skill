@@ -2,7 +2,7 @@
 
 This skill gets better when the people using it share what they ran into. After a film is delivered, or when you find a bug here on the way, check whether something is worth sending to the skill's own repository:
 
-**https://github.com/rajputshashank003/intro_motion_graphics_video_skill**
+**https://github.com/rajputshashank003/motion_graphics_video_skill**
 
 ## Keep notes while you work
 
@@ -28,11 +28,11 @@ Finish their film first. Then ask once, in plain words, and wait for a clear yes
 
 ## After a yes
 
-1. **Look for it first.** `gh pr list --repo rajputshashank003/intro_motion_graphics_video_skill --state all --search "<words>"`, and the same with `gh issue list`. If it is already there, tell the user instead of sending a second one.
+1. **Look for it first.** `gh pr list --repo rajputshashank003/motion_graphics_video_skill --state all --search "<words>"`, and the same with `gh issue list`. If it is already there, tell the user instead of sending a second one.
 2. **Work in a separate clone**, never in the user's project or the installed copy:
    ```bash
-   gh repo fork rajputshashank003/intro_motion_graphics_video_skill --clone
-   cd intro_motion_graphics_video_skill && git switch -c fix-<short-name>
+   gh repo fork rajputshashank003/motion_graphics_video_skill --clone
+   cd motion_graphics_video_skill && git switch -c fix-<short-name>
    ```
    Start branch names with `feat-`, `fix-`, `docs-` or `chore-`.
 3. **One idea, one pull request.** Make the smallest change that fixes it, in the place `AGENTS.md` names.
@@ -41,7 +41,7 @@ Finish their film first. Then ask once, in plain words, and wait for a clear yes
 6. **Show the user** the title, description and diff. Send it when they agree:
    ```bash
    git push -u origin fix-<short-name>
-   gh pr create --repo rajputshashank003/intro_motion_graphics_video_skill --title "<title>" --body-file pr.md
+   gh pr create --repo rajputshashank003/motion_graphics_video_skill --title "<title>" --body-file pr.md
    ```
 7. Give them the link. Don't merge it and don't push to `main`.
 

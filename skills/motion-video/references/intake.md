@@ -61,9 +61,9 @@ For a file to use exactly:
 
 - Ask what it is, where it goes, which part to use, and whether it may be trimmed, sped up or ducked under a voice.
 - The user's word that they have the rights is enough to go on; write it down with the date. If it plainly belongs to someone else (a chart song, another company's launch film), say once that platforms may mute or remove the video, and offer an original replacement.
-- **Audio**: `analyze_track.py` finds its tempo; set `bpm` in `film.json` and cut the film to it. Save music as `public/music.wav`. A voice goes through `voice.py take`.
+- **Audio**: `analyze_track.py` finds its tempo; set `bpm` in `film.json` and cut the film to it. Save music as `public/music.wav` and set `music.style` to `own`, so nothing writes over it. A voice goes through `voice.py take`.
 - **Video**: check size and frame rate with `ffprobe`. Play it with `<OffthreadVideo>`, never scaled above its own size at 4K without telling the user it will look soft.
-- If the file is not meant for the public, add it to `.gitignore`.
+- `public/music.wav`, `public/vo/` and `public/motion/` are git-ignored. Add anything else that isn't meant for the public to `.gitignore`.
 
 ## Good defaults
 
@@ -71,6 +71,5 @@ For a file to use exactly:
 
 ## Check before you promise
 
-- Is `ffmpeg` installed? Does one `remotion still` render?
-- Free disk space: 4K renders and recordings take several GB.
+- `npm run doctor`: programs, packages, disk space and key. Then render one `remotion still`.
 - With a key: `python3 scripts/voice.py credits` and `estimate`.

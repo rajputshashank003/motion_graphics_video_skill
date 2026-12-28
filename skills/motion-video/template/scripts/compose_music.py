@@ -1,6 +1,6 @@
 """Composes an original score on film.json's beat grid and writes public/music.wav.
 
-`music.style` in film.json picks one: upbeat, playful, calm or dramatic. Whatever the style, the shape is the film's: a quiet
+`music.style` in film.json picks one: upbeat, playful, calm or dramatic. `own` means the user's track: it is never overwritten. Whatever the style, the shape is the film's: a quiet
 bed until `groove_from`, a dead stop before each scene in `stop_before`, a thin passage in `quiet` scenes, a fuller one in
 `full` scenes, and one long chord at `resolve_at`. `chords` is optional: bars as MIDI notes, the root first, then the chord.
 How to choose, change and check the music: references/music.md.
@@ -135,9 +135,16 @@ STYLES = {
     "calm": (calm, piano, 2.4, 0.30, 0, [[41, 57, 60, 64, 67], [48, 55, 60, 64, 67], [45, 57, 60, 64, 67], [43, 55, 59, 62, 69]]),
     "dramatic": (dramatic, bell, 3.0, 0.32, 3, [[38, 57, 62, 65, 69], [46, 58, 62, 65, 70], [41, 57, 60, 65, 69], [45, 57, 61, 64, 69]]),
 }
-name = sys.argv[1] if len(sys.argv) > 1 else M.get("style", "upbeat")
+name = M.get("style", "upbeat")
+if len(sys.argv) > 1 and name != "own":
+    name = sys.argv[1]
+if name == "own":
+    if not (ROOT / "public" / "music.wav").exists():
+        sys.exit("music.style is `own`, but there is no public/music.wav: put the user's track there")
+    print("music.style is `own`: left public/music.wav as it is")
+    sys.exit()
 if name not in STYLES:
-    sys.exit(f"no style called {name}: use one of {', '.join(STYLES)}")
+    sys.exit(f"no style called {name}: use one of {', '.join(STYLES)}, or own")
 play, last_note, room_s, wet_share, rise, default_chords = STYLES[name]
 chords = M.get("chords") or default_chords
 

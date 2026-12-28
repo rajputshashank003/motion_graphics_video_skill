@@ -37,7 +37,7 @@ python3 scripts/voice.py take ~/Downloads/take.mp3 0.5
 python3 scripts/voice.py place
 ```
 
-- **Show the script first.** Generate only after a yes, and only once: `generate` never remakes a file. To redo a line, delete that one file.
+- **Show the script first.** Generate only after a yes, and only once: `generate` never remakes a file. To redo a line, delete that one file. If the connection breaks while a line is being made, look at the ElevenLabs history before trying again: it may be paid for already. `public/vo/` is git-ignored, so keep a copy.
 - Start with stability 0.55 and similarity 0.8. Keep voice, model and settings the same across a series: another model makes the same voice sound like another person.
 - Audio tags such as `[slowly]` only work on models that support them; others read them aloud. Test one line. Emotion tags usually sound acted, so prefer punctuation and pauses.
 - Some library voices can't be used through the API on free plans. The user can generate on the website and send the file.
@@ -48,4 +48,4 @@ python3 scripts/voice.py place
 
 ## The mix
 
-`render_film.sh` brings the film to -14 LUFS with a limiter at -3 dBFS, because AAC overshoots by up to 2 dB. `check_film.py` measures the result. Then listen, or ask the user to: you can measure sync and loudness, but not whether it is annoying.
+`render_film.sh` brings the film to -14 LUFS with a limiter at -3 dBFS, because AAC overshoots. It measures the finished file and turns it down again if a peak still passes -1 dBFS. `check_film.py` measures the result. Then listen, or ask the user to: you can measure sync and loudness, but not whether it is annoying.

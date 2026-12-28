@@ -8,6 +8,12 @@ One author misses their own mistakes. So the work goes round a crew, gets fixed,
 | **Trailer** | The 3-5 s 4K render | Before it is shown to the user |
 | **Film** | Every full render, by the full crew | Before each delivery |
 
+## First: what does done mean?
+
+The crew judges against **the user's wishes**, not its own taste. In `PLAN.md`, under "Done means", write every wish from the intake, the example videos and later messages as a line that can be checked, with the user's words beside it ("feels premium" -> "one accent colour, nothing appears without motion"). Mark what you assumed. The user sees this list with the plan and with the trailer. Every new comment from them adds or changes a line; you never drop one to make it pass.
+
+At each gate every line is **MET** with evidence, **NOT MET**, or **CAN'T TELL**, which counts as not met until you find a way to see it. If only a person can tell, such as whether the music feels warm, mark it **ASK THE USER**: it doesn't hold up the loop, and it goes into the delivery as a question. The `loop-engineering` skill explains this way of working in full, for any kind of work.
+
 ## The loop
 
 ```
@@ -18,41 +24,76 @@ repeat
     fix the cause in the code or the plan
     render again: only the part that changed, or the whole film (table below)
     run the checks; write the log; version += 1
-until every seat returns PASS on one and the same version
+until every seat returns PASS and every "Done means" line is MET (or ASK THE USER), on one and the same version
 ```
 
-- **Stable** means all seats pass the same version with no blocker or major. A pass on version 2 does not count for version 3.
+- **Stable** means all seats pass the same version with no blocker or major, and the whole "Done means" list is met. A pass on version 2 does not count for version 3.
 - **You decide, the crew advises.** Reviewers see one side each, and some suggestions would hurt the film. Decline those and say why; the seat then accepts the reason or raises it once more. A blocker can't be declined, only fixed or shown to be wrong with evidence.
 - **No polite passes.** In round 1 each seat names the three weakest things, even if it then passes.
 - **No endless polishing.** A seat may reopen something it passed only if a later change broke it.
 - **Preferences win.** What the user said in the intake, or about the trailer, beats any seat.
+- **Stuck?** If the same point fails twice after a fix, you fixed the symptom: measure and find the cause. If a round meets no more lines than the one before, change the approach.
 - **Limits.** Usually 2 to 4 rounds are enough. After 5, what is left is a matter of taste: show the user the open points with your recommendation and let them decide. Never claim that everyone passed when they didn't.
 
 ## The crew
 
-The **core six** sit at every gate. For the finished film, add the **film crew**.
+The **core seven** sit at every gate. For the finished film, add the **film crew**.
 
 | Core seat | Asks |
 |---|---|
-| **Director** | Is there one idea? Would I keep watching after 3 seconds? Does each scene earn its place and lead to the next? Is there quiet before the big moment? What would I cut? |
+| **Director** | Is there one idea? Would I keep watching after 3 seconds? Does each scene earn its place and lead to the next? Is there quiet before the big moment? Does one creative idea hold from first frame to last, and does it feel professional? What would I cut? |
 | **Writer** | Can each line be said in one breath? Could only this product say it? Is every claim true and shown? Do voice and screen add to each other instead of repeating? |
 | **Design engineer** | Does the UI match the real product: fonts, colours, spacing, states? Does everything enter from somewhere and leave somewhere? Does the layout hold in every shape we deliver? |
 | **Sound designer** | Does each cut, click and landing sit on a beat or a word? One sound per visible key? Is there silence where it matters? What would annoy on the third viewing? |
-| **QA** | Facts, not taste. Every check in [quality.md](quality.md), every sheet, every word spelled right, every intake answer honoured. Private data? Rights? Flashes? Reports numbers |
-| **First-time viewer** | Knows nothing. Says in one sentence what the product does and what to do next. If that is wrong, the film is wrong |
+| **QA** | Facts, not taste. Every check in [quality.md](quality.md), every sheet, every word spelled right, every intake answer honoured. Clipped or overlapping text, uneven spacing, blank frames, wrong shape or size? Private data? Rights? Flashes? Reports numbers |
+| **First-time viewer** | Knows nothing. Says in one sentence what the product does and what to do next, what they remember, what confused them, and whether they'd try it. If the sentence is wrong, the film is wrong |
+| **The user's stand-in** | Has only the user's own messages, the "Done means" list and the result. "If I had written these, would I say *yes, this is it*? What would I complain about first?" Goes through the list line by line |
 
 | Film crew | Asks |
 |---|---|
 | **Editor** | Is any shot a beat too long or too short? Do cuts land on the music? Does the eye know where to look after each one? Does the middle sag? |
-| **Motion designer** | Do eases and overlaps feel natural? Any stutter, pop, or thing that stops dead? Does it feel like one hand made it? |
+| **Motion designer** | Do eases and overlaps feel natural? Does everything enter and leave naturally? Any stutter, pop, or thing that stops dead? Does it feel like one hand made it? |
 | **Art director** | Colour, light, type and spacing in every still. Would each frame work as a poster? Does it look like this brand, or like a template? |
-| **UI/UX designer** | Can someone follow the product step by step? Is the control being used obvious? Readable on a phone? |
-| **Marketing lead** | Is the benefit clear to the buyer in 10 seconds? Is there one call to action? Would I pay to show this? Does it suit where it will be posted? |
-| **Brand owner** | Name, logo, tone and colours right? Anything the company would be embarrassed by? |
+| **UI/UX designer** | Can someone follow the product step by step? Is the control being used obvious? Does each zoom, highlight and cursor move help, or only decorate? Is the most important thing the most visible? Readable on a phone? |
+| **Marketing lead** | Does the opening earn the next 5 seconds? Is the benefit clear to the buyer in 10? Is there one call to action? Would I pay to show this? Does it suit where it will be posted? |
+| **Brand owner** | Name, logo, tone, colours and type right, and the same throughout? Would someone know whose film it is with the logo covered? Anything the company would be embarrassed by? |
 | **Accessibility reviewer** | Contrast, reading time, meaning without sound, flashing, captions when there is a voice |
 | **The skeptic** | A tired viewer with a thumb ready to scroll. Names the exact second they would leave, and why |
 
-Add a seat when the subject needs one: a language checker, a 3D or illustration artist, someone who knows the culture, faith or profession shown. For a 10-second demo the core six are enough; say which seats you left out.
+Add a seat when the subject needs one: a language checker, a 3D or illustration artist, someone who knows the culture, faith or profession shown. For a 10-second demo the core seven are enough; say which seats you left out.
+
+## Scores
+
+Points say what to fix; scores show whether the rounds are getting anywhere. For the trailer and the film, each area gets one score from 1 to 10, given by its seats **after** they have written their points.
+
+| Area | Weight | Scored by |
+|---|---|---|
+| Creative direction and story | 20% | Director, writer, editor |
+| Motion | 15% | Motion designer, design engineer |
+| Interface and clarity | 15% | UI/UX designer, accessibility reviewer |
+| Marketing | 15% | Marketing lead, skeptic |
+| Sound | 10% | Sound designer (from measurements) |
+| Brand and look | 10% | Brand owner, art director |
+| Technical quality | 10% | QA |
+| Audience | 5% | First-time viewer |
+
+The user's stand-in gives no score: they answer yes or no to the "Done means" list, and a no fails the round.
+
+| Score | Means |
+|---|---|
+| 10 | Nothing to add, and it would hold up next to the best films of its kind |
+| 8-9 | Ready. Only details that makers notice |
+| 6-7 | Works, but a viewer would feel something is off |
+| 4-5 | A clear weakness that people would mention |
+| 1-3 | Broken, wrong or misleading |
+
+**A film passes when** there is no blocker or major, every area scores 8 or more, the weighted total is 8.5 or more, and the "Done means" list is met.
+
+- **The average never excuses a weak area.** 9.5 for story can't pay for keys that sound late. That is why each area has its own floor.
+- Below 8 needs a point that says what would raise it. No point, no low score. And above 8 needs a frame, a time or a number that shows it.
+- Seats score without seeing each other's scores or last round's. If two seats of one area are more than 2 apart, look at the evidence together; don't split the difference.
+- Change the weights before the first round if the film calls for it, and leave out areas that don't exist (no interface, no sound), sharing their weight among the rest. Never change them later to make a film pass.
+- A rising score with the same open points is flattery. Trust the points.
 
 ## What the seats get for a film
 
@@ -69,7 +110,7 @@ Nobody in the crew can hear. The sound seat works from cue times, levels, `analy
 ## What a seat returns
 
 ```
-SEAT: editor        VERSION: 2        VERDICT: FIX
+SEAT: editor        VERSION: 2        VERDICT: FIX        SCORE: 7
 - [major] 11.5-13.0 s: the answer holds for 1.5 s after it can be read, and the middle sags.
   Fix: cut to the wall one beat earlier (`demo` 14 -> 12 beats).
 - [minor] 20.1 s: the URL lands two frames after the chord. Fix: start it on beat('end', 2).
@@ -107,10 +148,10 @@ Keep it in `REVIEW.md` next to the plan, so a later session knows what has been 
 ## Film v2 -> v3
 | Seat | Verdict | Points | Decision |
 |---|---|---|---|
-| Editor | FIX | Answer holds 1.5 s too long | Accepted: demo is 12 beats, full render |
-| Art director | FIX | Wants a gradient on the title | Declined: user asked for flat colour |
-| QA | PASS | 0 glitches, -14.1 LUFS, 98% of keys within 25 ms | |
-Stable: no (9 of 14 pass)
+| Editor | FIX, 7 | Answer holds 1.5 s too long | Accepted: demo is 12 beats, full render |
+| Art director | PASS, 8 | Wants a gradient on the title | Declined: user asked for flat colour |
+| QA | PASS, 9 | 0 glitches, -14.1 LUFS, 98% of keys within 25 ms | |
+Stable: no (9 of 15 pass). Done means: 10 of 12 lines met. Score: 7.9, was 7.1; lowest: creative, 7
 ```
 
 Tell the user in one or two lines what the crew changed and how many rounds it took. They don't need the whole log unless they ask.

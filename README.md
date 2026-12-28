@@ -22,19 +22,25 @@ Everything is made in code with [Remotion](https://www.remotion.dev), Python and
 **Any agent**, with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add rajputshashank003/intro_motion_graphics_video_skill
+npx skills add rajputshashank003/motion_graphics_video_skill
 ```
 
 **Claude Code**, as a plugin:
 
 ```
-/plugin marketplace add rajputshashank003/intro_motion_graphics_video_skill
+/plugin marketplace add rajputshashank003/motion_graphics_video_skill
 /plugin install motion-video@motion-video-skills
 ```
 
 **By hand:** clone the repository and tell your agent to read `AGENTS.md`, or copy the folders in `skills/` to where your agent keeps its skills (`~/.claude/skills/` for Claude Code).
 
-You also need Node 20+, Python 3.10+ with `numpy`, `ffmpeg`, and Chrome if you want to film a real app.
+You also need Node 20+, Python 3.10+ with `numpy`, `ffmpeg`, and Chrome if you want to film a real app. It runs on macOS and Linux; on Windows use WSL. `npm run doctor` in the starter tells you what is missing.
+
+| Skill | What it does |
+|---|---|
+| [motion-video](skills/motion-video/SKILL.md) | Makes the video |
+| [video-review](skills/video-review/SKILL.md) | Lets an agent look at a video, find a glitch or study an example |
+| [loop-engineering](skills/loop-engineering/SKILL.md) | Keeps improving any work until it is what you asked for |
 
 ## Use
 
@@ -52,17 +58,18 @@ You also need Node 20+, Python 3.10+ with `numpy`, `ffmpeg`, and Chrome if you w
    - any video or audio you have the rights to and want used exactly as it is
    - audience, length, shape, style and ending
 2. **Plan.** Script, scenes, look, motion and sound, with the proof for every claim.
-3. **Review loop.** A director, writer, design engineer, sound designer, QA and first-time viewer each review it. It is fixed and sent round again until all of them pass the same version. Then you approve it.
+3. **Review loop.** Your wishes become a "Done means" list that can be checked. A director, writer, design engineer, sound designer, QA, first-time viewer and your stand-in review the plan against it. It is fixed and sent round again until all of them pass the same version. Then you approve it.
 4. **Trailer.** 3 to 5 seconds at 4K 60 fps, so you can see and hear what is coming and say what you prefer.
 5. **Film.** Built on one clock, so cuts, key presses and words land with their sounds.
-6. **Checks, then the crew again.** Glitched frames, camera smoothness, typing sync and loudness are measured. Then up to 14 seats (director, editor, motion designer, art director, marketing lead, a skeptic and more) judge the finished film and suggest fixes. The agent fixes what is right, renders only the part that changed, and repeats until every seat passes.
+6. **Checks, then the crew again.** Glitched frames, camera smoothness, typing sync and loudness are measured. Then up to 15 seats (director, editor, motion designer, art director, marketing lead, a skeptic and more) judge the finished film and suggest fixes. The agent fixes what is right, renders only the part that changed, and repeats until every seat passes and every line of your list is met with proof.
 
 ## Try the starter without an agent
 
 ```bash
 cp -R skills/motion-video/template my-video && cd my-video
 npm install
-python3 -m pip install numpy
+python3 -m venv .venv && source .venv/bin/activate && pip install numpy
+npm run doctor       # is anything missing?
 npm run audio        # makes the music and sound effects
 npm run dev          # opens the preview
 npm run trailer      # out/trailer.mp4, 4K 60 fps
@@ -80,6 +87,6 @@ npm run render       # out/film.mp4
 
 When your agent finds a bug in the skill or learns something useful while making your video, it asks whether you'd like to send that back as a pull request. Nothing is sent without your yes. You see the title, description and diff first, and nothing about your project goes in.
 
-Fixes, new styles and lessons by hand are just as welcome. [AGENTS.md](AGENTS.md) says where each belongs.
+Fixes, new styles and lessons by hand are just as welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). [summary.md](summary.md) says what every file is for.
 
-MIT licensed.
+[MIT licensed](LICENSE). [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)

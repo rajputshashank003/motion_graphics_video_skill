@@ -50,8 +50,10 @@ export const spoken = (phrase: string, fallback: number, nth = 0) => (VOICE.word
 
 /* ---------- typing: the letters and their key sounds come from the same function ---------- */
 export type Typing = { text: string; start: number; step: number };
-/** Typing that starts on `start`, one character per 1/`perBeat` of a beat. */
+/** What a reader calls one letter: an emoji or a Hindi syllable with its vowel sign is one, not two or three. */
+export const letters = (text: string) => Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (s) => s.segment);
+/** Typing that starts on `start`, one letter per 1/`perBeat` of a beat. */
 export const typing = (text: string, start: number, perBeat = 8): Typing => ({ text, start, step: BEAT / perBeat });
-export const typedCount = (t: number, ty: Typing) => (t < ty.start ? 0 : Math.min(ty.text.length, Math.floor((t - ty.start) / ty.step + 1e-6) + 1));
-export const keyTimes = (ty: Typing) => Array.from(ty.text, (_, i) => ty.start + i * ty.step);
-export const typedEnd = (ty: Typing) => ty.start + ty.text.length * ty.step;
+export const typedCount = (t: number, ty: Typing) => (t < ty.start ? 0 : Math.min(letters(ty.text).length, Math.floor((t - ty.start) / ty.step + 1e-6) + 1));
+export const keyTimes = (ty: Typing) => letters(ty.text).map((_, i) => ty.start + i * ty.step);
+export const typedEnd = (ty: Typing) => ty.start + letters(ty.text).length * ty.step;

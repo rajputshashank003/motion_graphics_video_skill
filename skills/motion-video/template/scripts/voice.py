@@ -12,9 +12,11 @@ Without a key `place` and `take` still work: word times are then spread evenly o
 for ducking the music but not for word-by-word text. The key is read from ELEVENLABS_API_KEY or .env and never printed.
 """
 import difflib
+import http.client
 import json
 import os
 import pathlib
+import socket
 import ssl
 import subprocess
 import sys
@@ -49,7 +51,7 @@ def tls():
     return ctx
 
 
-def call(path, data=None, content_type="application/json"):
+def call(path, data=None, content_type="application/json", paid=False):
     if not key():
         sys.exit("No ElevenLabs key: put ELEVENLABS_API_KEY=... in .env (see .env.example).")
     for attempt in range(5):
@@ -58,10 +60,13 @@ def call(path, data=None, content_type="application/json"):
             with urllib.request.urlopen(req, context=tls() if API.startswith("https") else None, timeout=180) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code not in (408, 429, 500, 502, 503, 504):
+            if e.code not in ((429, 503) if paid else (408, 429, 500, 502, 503, 504)):
                 sys.exit(f"ElevenLabs said {e.code}: {e.read().decode(errors='replace')[:400]}")
             why = f"HTTP {e.code}"
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException) as e:  # URLError and timeouts are OSErrors
+            never_sent = isinstance(getattr(e, "reason", None), (ConnectionRefusedError, socket.gaierror))
+            if paid and not never_sent:  # it may have been made and charged already
+                sys.exit(f"The connection broke ({e}). Look at the history on the ElevenLabs website before generating this line again, so it isn't paid for twice.")
             why = str(e)
         print(f"  {why}, trying again")
         time.sleep(2 * (attempt + 1))
@@ -116,13 +121,14 @@ def spread(text, spans):
 
 
 def words_of(path, x, text):
-    cache = pathlib.Path(path).with_suffix(".words.json")
+    cache = VO / f"{pathlib.Path(path).stem}.words.json"  # never beside the user's own file
     if cache.exists() and cache.stat().st_mtime >= pathlib.Path(path).stat().st_mtime:
         return json.loads(cache.read_text())
     if not key():
         spans = speech(x)
         return spread(text, spans) if text and spans else []
     w = transcribe(path)
+    VO.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(w, ensure_ascii=False, indent=1))
     return w
 
@@ -178,11 +184,12 @@ def main():
             if path.exists() or (args and l["id"] not in args):
                 continue
             body = {"text": l["text"], "model_id": VOICE["model_id"], "voice_settings": VOICE["settings"]}
-            if i:
+            context = "v3" not in VOICE["model_id"]  # the v3 models refuse the lines around it
+            if context and i:
                 body["previous_text"] = lines[i - 1]["text"]
-            if i + 1 < len(lines):
+            if context and i + 1 < len(lines):
                 body["next_text"] = lines[i + 1]["text"]
-            path.write_bytes(call(f"/text-to-speech/{VOICE['voice_id']}?output_format=mp3_44100_128", json.dumps(body).encode()))
+            path.write_bytes(call(f"/text-to-speech/{VOICE['voice_id']}?output_format=mp3_44100_128", json.dumps(body).encode(), paid=True))
             print("wrote", path.relative_to(ROOT))
     elif cmd == "place":
         track, words, last = np.zeros(int(DURATION * SR)), [], None

@@ -17,7 +17,7 @@ Do the steps in order. Two of them wait for the user: the plan (step 4) and the 
 | 4 | Crew review loop until everyone passes, then the user approves | [references/review-loop.md](references/review-loop.md) |
 | 5 | Build and show a 3-5 s trailer at 4K 60 fps; ask what to change | below |
 | 6 | Build the film | [references/animation.md](references/animation.md), [references/real-ui.md](references/real-ui.md), [references/sound.md](references/sound.md), [references/music.md](references/music.md) |
-| 7 | Render, check, full-crew review of the film, fix, render the part again; repeat until everyone passes | [references/quality.md](references/quality.md), [references/review-loop.md](references/review-loop.md) |
+| 7 | Render, check, full-crew review, fix, render the part again; repeat until it is what the user asked for | [references/quality.md](references/quality.md), [references/review-loop.md](references/review-loop.md) |
 | 8 | Deliver a numbered draft | below |
 | 9 | Offer to send back what you learned | [references/contribute.md](references/contribute.md) |
 
@@ -32,16 +32,18 @@ Send the questions in [references/intake.md](references/intake.md) in one messag
 Read the code or use the live site before writing a word. Every screen shown must exist and every claim must be provable on screen. Then copy the starter and write `PLAN.md` in it, using the template in [references/story.md](references/story.md):
 
 ```bash
-cp -R <this skill>/template ./video && cd video && npm install
+cp -R <this skill>/template ./video && cd video && npm install      # ./video must not exist yet
+python3 -m venv .venv && source .venv/bin/activate && pip install numpy
+npm run doctor                                                      # says what is missing
 ```
 
-It needs Node 20+, Python 3.10+ with `numpy`, and `ffmpeg`. Work in its own folder; don't touch the product's code unless asked.
+It needs Node 20+, Python 3.10+ with `numpy`, `ffmpeg` and `bash` (on Windows, use WSL). Activate `.venv` again in every new shell. Work in its own folder; don't touch the product's code unless asked.
 
 ## 4. The review loop
 
-Before any animation is built, the plan is reviewed by a crew: **director, writer, design engineer, sound designer, QA** and **first-time viewer**. Each returns PASS or a list of concrete fixes. You fix them and send the plan round again, until every seat passes the same version. The same crew reviews the trailer, and a larger one judges the finished film (step 7). The rules, prompts and limits are in [references/review-loop.md](references/review-loop.md).
+Before any animation is built, the plan is reviewed by a crew: **director, writer, design engineer, sound designer, QA, first-time viewer** and **the user's stand-in**. They judge it against the "Done means" list in `PLAN.md`: every wish of the user, written so that it can be checked. Each returns PASS or a list of concrete fixes. You fix them and send the plan round again, until every seat passes the same version and every line is met. The same crew reviews the trailer, and a larger one judges the finished film (step 7). The rules, prompts and limits are in [references/review-loop.md](references/review-loop.md).
 
-Then show the user the script and the scene table, and wait for a yes.
+Then show the user the script, the scene table and the "Done means" list, and wait for a yes.
 
 ## 5. The trailer comes before the film
 
@@ -59,7 +61,7 @@ Building a full film and then learning that the user wanted something else is th
    - Sound: music style, key and click sounds, volume?
    - Voice: is this the voice, or none?
    - Anything you never want to see in the full film?
-5. Write the answers under "Preferences" in `PLAN.md`. If the look changed, make a new trailer. Build the full film only after a yes.
+5. Write the answers under "Preferences" in `PLAN.md`, and as new lines under "Done means". If the look changed, make a new trailer. Build the full film only after a yes.
 
 If the user can't be asked (an unattended run), say so in the delivery note, keep the trailer beside the film and go on with the defaults.
 
@@ -93,7 +95,7 @@ python3 scripts/cam_track.py out/film.mp4 8 14            # is the camera smooth
 python3 scripts/sync_check.py out/film.mp4 0.4 2.2 500 480 920 120   # do the keys match the letters?
 ```
 
-Never say a film is good because it rendered. Look at the sheets and run the measurements. Then the **full crew** judges the film: the six from the plan plus editor, motion designer, art director, UI/UX designer, marketing lead, brand owner, accessibility reviewer and a skeptic. Each says PASS or suggests fixes with exact times.
+Never say a film is good because it rendered. Look at the sheets and run the measurements. Then the **full crew** judges the film: the seven from the plan plus editor, motion designer, art director, UI/UX designer, marketing lead, brand owner, accessibility reviewer and a skeptic. Each says PASS or suggests fixes with exact times, and scores its area: every area needs 8 of 10 and the weighted total 8.5.
 
 You read every suggestion, decide which are right, fix the cause and render again. When only the picture inside one scene changed, render just that part:
 
@@ -101,11 +103,11 @@ You read every suggestion, decide which are right, fix the cause and render agai
 python3 scripts/rerender_part.py Film out/film.mp4 out/film-v2.mp4 11.5 13.2
 ```
 
-Send the new version round again, and keep going until every seat passes the same version. Then make the 4K master in full and check that file too.
+Send the new version round again, and keep going until every seat passes the same version and every "Done means" line is met with evidence. That is what the user asked for; anything less is a draft. Then make the 4K master in full and check that file too.
 
 ## 8. Deliver
 
-Number the drafts (`<name>-draft-1.mp4`) and never overwrite one the user has seen. Say what happens scene by scene, what you checked with the numbers, and what you could not check. Point out anything simulated, licensed or missing.
+Number the drafts (`<name>-draft-1.mp4`) and never overwrite one the user has seen. Go through the "Done means" list: what is met, what isn't. Say what happens scene by scene, what you checked with the numbers, and what you could not check. Point out anything simulated, licensed or missing.
 
 ## 9. Make the skill better
 

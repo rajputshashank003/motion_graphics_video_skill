@@ -1,0 +1,37 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/check_docs.py
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install numpy
+      - name: the starter type-checks and is ready to use
+        working-directory: skills/motion-video/template
+        run: |
+          npm ci --no-audit --no-fund
+          npm run types
+          npm run audio
+          python scripts/doctor.py
+          python -m compileall -q scripts capture
+          bash -n scripts/render_film.sh ../../video-review/scripts/frames.sh
+      - name: every music style passes the music check
+        working-directory: skills/motion-video/template
+        run: |
+          for style in upbeat playful calm dramatic; do
+            python scripts/compose_music.py "$style"
+            python scripts/check_music.py
+          done

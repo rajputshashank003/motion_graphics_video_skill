@@ -5,5 +5,6 @@
 node_modules/
 out/
 __pycache__/
+.venv/
 *.mov
 /ref/
