@@ -20,6 +20,8 @@ export const DEMO = { focus: beat('demo', 2), send: beat('demo', 7) };
 - **Everything has a reason to move.** A menu grows from its button, a theme flip starts at the toggle (`CircleReveal`), a card flies to where it is used next.
 - **Stillness.** Hold the important frame. After a loud passage, one quiet second is the strongest effect there is.
 - **Match cuts.** Carry a shape, colour or position across the cut.
+- **Change one thing, hold the rest.** To show themes, colours or modes, keep the same words, crop and layout and swap only the option, on the beat. If the layout moves too, nobody sees what changed.
+- **Save the full brand colour.** Keep it to small accents during the problem, then let it fill the frame when the name arrives. Used everywhere from the start, it has nothing left to announce.
 
 Springs: `SOFT` for windows and cards, `BOUNCE` for small playful things only, `FLAT` for camera-like moves.
 

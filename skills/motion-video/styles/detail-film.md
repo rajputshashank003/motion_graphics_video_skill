@@ -18,6 +18,8 @@ No voice. The product's own details and sounds carry it, for things made with ca
 
 **Captions.** One short line per idea, 3-6 words, true and plain: "It remembers where you stopped."
 
+**Titles.** Let the product write its own name where it can: typed by its keys, drawn by its pen, on its own paper. Open and close the film the same way.
+
 **Motion.** Follow the thing that moves. Let mistakes happen on screen and be handled.
 
 **Avoid.** Muddy crossfades between dark and light (wipe instead), music that covers the detail, an empty frame before the end card.

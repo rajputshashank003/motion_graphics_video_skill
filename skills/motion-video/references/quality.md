@@ -11,6 +11,9 @@ You can't watch a film, but you can look at frames and measure the rest. Do all 
 | Music does its job | `python3 scripts/check_music.py` | "no problems found", and the user has listened |
 | Voice says the script | `python3 scripts/voice.py verify out/film.mp4` | 95% or more; read each difference |
 | Fast moments | `ffmpeg -ss 11 -t 0.7 -i film.mp4 -vf "scale=480:-1,tile=6x7" -frames:v 1 zoom.png` | Each frame makes sense |
+| It opens on something | `ffmpeg -i film.mp4 -vf "fps=4,scale=480:-1,tile=4x1" -frames:v 1 open.png` | The first picture already shows the subject or words |
+| It reads on a phone | `ffmpeg -ss 11 -i film.mp4 -frames:v 1 -vf scale=380:-2 phone.png` for each key scene, seen at actual size | The headline and the one UI detail that matters can be read; if not, push in closer |
+| It works muted | Read only the words on the contact sheets, in order | The story and the action still make sense |
 | UI is the real UI | Still next to a real screenshot | Same fonts, colours, spacing |
 | Words | Read every word on screen aloud | No typos, right name, right URL |
 

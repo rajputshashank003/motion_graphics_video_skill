@@ -19,13 +19,13 @@ Everything is made in code with [Remotion](https://www.remotion.dev), Python and
 
 ## Examples
 
-Three launches by the author of this repository. The skill grew out of making films like these. Click a picture to watch, with sound.
+Two launches by the author of this repository. The skill grew out of making films like these. Click a picture to watch, with sound.
 
-| [![Clack: a typewriter carriage on cream paper, under the words Six papers to type on](examples/clack.jpg)](https://www.linkedin.com/posts/rajputshashank_every-key-lands-like-ink-clack-https-activity-7542837854461317120-QZsK) | [![YouNode: the word Self-hosted over a dark wall of app screens](examples/younode.jpg)](https://www.linkedin.com/posts/rajputshashank_what-if-that-old-device-you-dont-use-could-activity-7539558865814777856-aSf-) | [![CostOp: end card reading Take control of your SaaS spend](examples/costop.jpg)](https://www.linkedin.com/posts/rajputshashank_costop-activity-7521944250012491776-4-C3) |
-|---|---|---|
-| **[Clack](https://www.linkedin.com/posts/rajputshashank_every-key-lands-like-ink-clack-https-activity-7542837854461317120-QZsK)**, 0:30<br>A typewriter in your browser | **[YouNode](https://www.linkedin.com/posts/rajputshashank_what-if-that-old-device-you-dont-use-could-activity-7539558865814777856-aSf-)**, 1:22<br>An old device becomes your own server | **[CostOp](https://www.linkedin.com/posts/rajputshashank_costop-activity-7521944250012491776-4-C3)**, 0:45<br>One place for software spending |
-| [Silent detail film](skills/motion-video/styles/detail-film.md) | [Product launch film](skills/motion-video/styles/product-launch.md) | [Narrated ad](skills/motion-video/styles/narrated-ad.md) |
-| Notice how it opens on one detail, then pulls back to the whole page | Notice how each scene shows one thing the product does | Notice how the problem comes first and the product answers it |
+| [![Clack: a typewriter carriage on cream paper, under the words Six papers to type on](examples/clack.jpg)](https://www.linkedin.com/posts/rajputshashank_every-key-lands-like-ink-clack-https-activity-7542837854461317120-QZsK) | [![CostOp: end card reading Take control of your SaaS spend](examples/costop.jpg)](https://www.linkedin.com/posts/rajputshashank_costop-activity-7521944250012491776-4-C3) |
+|---|---|
+| **[Clack](https://www.linkedin.com/posts/rajputshashank_every-key-lands-like-ink-clack-https-activity-7542837854461317120-QZsK)**, 0:30<br>A typewriter in your browser | **[CostOp](https://www.linkedin.com/posts/rajputshashank_costop-activity-7521944250012491776-4-C3)**, 0:45<br>One place for software spending |
+| [Silent detail film](skills/motion-video/styles/detail-film.md) | [Narrated ad](skills/motion-video/styles/narrated-ad.md) |
+| Notice how it opens on one detail, then pulls back to the whole page | Notice how the problem comes first and the product answers it |
 
 The films, their sound, names and pictures belong to their owners and are not covered by this repository's MIT licence.
 

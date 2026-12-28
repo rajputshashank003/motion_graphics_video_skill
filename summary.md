@@ -63,7 +63,7 @@ What this repository is, what each file is for, and what changed. Update it in t
 
 ## The repository
 
-`AGENTS.md` is the way in for every agent; `CLAUDE.md` and `GEMINI.md` point to it. `README.md` is for people. Its "Examples" section links three published films; their pictures are `examples/clack.jpg`, `examples/younode.jpg` and `examples/costop.jpg`. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` make it a Claude Code plugin. `.github/pull_request_template.md`, `.github/workflows/checks.yml` and `.github/check_docs.py` keep pull requests in shape. `.github/ISSUE_TEMPLATE/` (`bug.yml`, `idea.yml`, `config.yml`) shapes issues. `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` are for people who take part. `LICENSE` is MIT.
+`AGENTS.md` is the way in for every agent; `CLAUDE.md` and `GEMINI.md` point to it. `README.md` is for people. Its "Examples" section links two published films; their pictures are `examples/clack.jpg` and `examples/costop.jpg`. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` make it a Claude Code plugin. `.github/pull_request_template.md`, `.github/workflows/checks.yml` and `.github/check_docs.py` keep pull requests in shape. `.github/ISSUE_TEMPLATE/` (`bug.yml`, `idea.yml`, `config.yml`) shapes issues. `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` are for people who take part. `LICENSE` is MIT.
 
 ## Known limits
 
@@ -74,7 +74,8 @@ What this repository is, what each file is for, and what changed. Update it in t
 
 ## Changes
 
-- **Examples**: three published launch films in the README, each with its style.
+- **Examples**: two published launch films in the README, each with its style.
+- **Lessons from finished films**: a first frame that isn't empty, checks for phone size and muted viewing, answering each problem in order, holding everything but one thing still, saving the brand colour for the name.
 - **Improvements**: loop-engineering skill and "Done means" list; user's stand-in in the crew; weighted scores with a floor for each area; rules for repairing a stuck loop and for not breaking what works; `doctor.py`; `own` music is never overwritten; voice lines aren't paid for twice after a broken connection; peaks over -1 dBFS corrected after encoding; trailers fade out; typing works by visible letters in every script; voices and recordings are git-ignored; checks on every pull request, including its branch name and title; contribution, security and conduct guides, issue forms; this summary.
 - **Music**: four composer styles, instruments, deeper track analysis, score check, music guide.
 - **First version**: intake, eight styles, trailer, review loops, starter, recorder, render checks, contribution guide.
