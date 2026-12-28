@@ -26,7 +26,7 @@ npm run doctor
 - **One idea.** Two ideas are two pull requests.
 - **True for other people's films**, not only yours.
 - **Plain words.** Someone who has never made a video should understand it. Say what to do and why, briefly.
-- **Proof.** Show the problem before and its absence after, with numbers or frames. A new check must also fail on something you broke on purpose.
+- **Proof.** Show the problem before and its absence after, with numbers or frames. A new check must also fail on something you broke on purpose: add both cases to `.github/test_checks.py`.
 - **Nothing private and nothing borrowed**: no product, company or person names, private paths, keys, or media you can't license. Use "Your Product" and `example.com`.
 - **No new dependency** without a strong reason. Python scripts use only `numpy` and the standard library.
 
@@ -34,6 +34,7 @@ npm run doctor
 
 ```bash
 python3 .github/check_docs.py                        # from the repository root, after git add
+python3 .github/test_checks.py                       # if you changed a check: good clips pass, broken ones fail
 cd skills/motion-video/template
 npm run types && npm run audio && python3 scripts/check_music.py
 npm run trailer && python3 scripts/check_film.py out/trailer.mp4      # if the template changed

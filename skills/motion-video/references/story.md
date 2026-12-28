@@ -13,6 +13,14 @@ Shapes that work:
 
 The viewer is whoever has to say yes. If the buyer runs a business, show their customer's journey, but let every scene answer "what does the owner get?".
 
+## Three ideas before one plan
+
+The first idea is usually the one every other film has. Write three, each in three lines: **the idea** in a sentence, **what the viewer sees first**, and **how things look and move**. They must differ in story, not only in colour: say, one that starts from the person, one from the product itself, one from words alone.
+
+Example, for a tool that finds forgotten subscriptions: *spending nobody sees.* Receipts drift past out of focus; when the product appears they snap into one tidy column. Scattered movement before the name, calm movement after it.
+
+Pick the one only this product could use, and put it in the plan with the other two in a line each, so the user can prefer another.
+
 ## The first three seconds
 
 Start moving on frame 1. Open with something the viewer recognises, not a logo. No fade-in from black longer than half a second.
@@ -42,6 +50,8 @@ Many feeds start a film small and muted, and may show its first frame as the sti
 **One sentence:**
 **For:**            **Goal:**            **Shape, length, fps:**
 **Style:** (which recipe, and what makes this one its own)
+**Idea:** (and the two not chosen, a line each)
+**Script approved:** (version and date, once the user says yes)
 **Preferences:** (from the intake and the trailer)
 
 ## Scenes
@@ -51,6 +61,11 @@ Many feeds start a film small and muted, and may show its first frame as the sti
 
 ## Look
 Background, ink, accent. Type: display, UI, code. What moves how. What it must not look like.
+
+## Claims
+| What the film says or shows | Where we know it from | Real, shortened or simulated |
+|---|---|---|
+| "Answers with sources" | the code, a test or the running app | real, recorded |
 
 ## Sound
 Tempo, instruments, where the music stops, which effects, voice and settings.
@@ -68,7 +83,7 @@ The two or three moments, 3-5 s in all.
 Have / need / made in code, with the licence of each.
 ```
 
-The "Proof" column matters most: it is where invented claims show up.
+The "Proof" column and the "Claims" table matter most: they are where inventions show up. A mock-up or a landing page proves nothing about what the product does; code, a test or the running app does. A number also needs who measured it and how. No source, no claim.
 
 ## Pacing
 

@@ -9,7 +9,7 @@ permissions:
 jobs:
   quick:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: branch and title start with feat, fix, chore or docs
         if: github.event_name == 'pull_request'
@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - run: python .github/check_docs.py
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install numpy
+      - name: the checks pass good clips and fail broken ones
+        run: python .github/test_checks.py
       - name: the starter type-checks and is ready to use
         working-directory: skills/motion-video/template
         run: |
@@ -44,4 +46,14 @@ jobs:
           for style in upbeat playful calm dramatic; do
             python scripts/compose_music.py "$style"
             python scripts/check_music.py
+          done
+      - name: a small trailer renders and passes its check, wide and tall
+        working-directory: skills/motion-video/template
+        run: |
+          npx remotion browser ensure
+          python scripts/compose_music.py
+          for shape in wide tall; do
+            sed -i "s/\"shape\": \"[a-z]*\"/\"shape\": \"$shape\"/" film.json
+            TRAILER=1 NAME=$shape SCALE=0.5 bash scripts/render_film.sh
+            python scripts/check_film.py out/$shape.mp4
           done

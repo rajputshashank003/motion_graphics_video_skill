@@ -2,8 +2,9 @@
 
 Repeated-frame checks miss judder: a camera that moves 1,1,1,2 steps repeats nothing, but looks broken. This matches a 6x4 grid
 of patches between frames, fits one pan + zoom, and flags frames whose motion differs from their neighbours'.
-usage: python3 scripts/cam_track.py film.mp4 <start_s> <end_s> [v]      (`v` lists every jump)
-Jumps at cuts and clicks are normal, and so are false ones where a pointer or typing crosses a nearly empty, still screen: look first. A smooth push-in should show 0 to 5. Keep it to about 20 s a run.
+usage: python3 scripts/cam_track.py film.mp4 <start_s> <end_s> [v] [--max=5]      (`v` lists every jump; exits 1 if there are more than --max)
+A smooth push-in shows 0 to 5. Jumps at cuts and clicks are normal, and so are false ones where a pointer or typing crosses a nearly empty, still screen: measure
+between the cuts, and look before you raise --max. Keep it to about 20 s a run.
 """
 import sys
 
@@ -11,7 +12,11 @@ import numpy as np
 
 from probe import gray, info
 
-path, a, b = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
+args = [v for v in sys.argv[1:] if not v.startswith("--")]
+if len(args) < 3:
+    sys.exit(__doc__)
+most = next((int(v.split("=")[1]) for v in sys.argv if v.startswith("--max=")), 5)
+path, a, b = args[0], float(args[1]), float(args[2])
 vw, vh, fps, _ = info(path)
 W, H = (960, 540) if vw >= vh else (540, 960)
 fr = gray(path, W, H, a, b - a).astype(np.float32)
@@ -72,6 +77,9 @@ for i in jumps:
     s = int(a + (i + 1) / fps)
     per[s] = per.get(s, 0) + 1
 print("jumps in each second:", per)
-if len(sys.argv) > 4:
+if len(args) > 3:
     for i in jumps:
         print(f"{a + (i + 1) / fps:.3f} s  pan x, pan y, zoom % before / at / after:", np.round(m[i - 1 : i + 2], 2).tolist())
+if len(jumps) > most:
+    sys.exit(f"PROBLEM: {len(jumps)} jumps, wanted {most} or fewer")
+print("no problems found")

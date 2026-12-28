@@ -9,7 +9,7 @@
     "types": "tsc --noEmit -p .",
     "audio": "python3 scripts/make_sfx.py && python3 scripts/compose_music.py",
     "still": "remotion still Film out/still.png",
-    "trailer": "COMP=Trailer NAME=trailer SCALE=2 bash scripts/render_film.sh",
+    "trailer": "TRAILER=1 NAME=trailer SCALE=2 bash scripts/render_film.sh",
     "render": "bash scripts/render_film.sh",
     "check": "python3 scripts/check_film.py",
     "record": "playwright test -c capture/playwright.config.ts"
