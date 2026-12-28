@@ -4,21 +4,14 @@ Half of what feels premium is sound. Make it early: cut the picture to the music
 
 ## Music
 
-`scripts/compose_music.py` writes an original score on the beat grid of `film.json`. Change the tempo, chords and instruments for the mood; the structure stays:
+`scripts/compose_music.py` writes an original score on the beat grid of `film.json`, in one of four styles: `upbeat`, `playful`, `calm` or `dramatic`. Whatever the style, its shape is the film's:
 
 - a thin bed under the hook, the groove when the product appears;
 - **a full stop one beat before each reveal** (`stop_before`). This does more than any riser;
-- a thin passage for a serious or delicate moment (`quiet`);
+- a thin passage under a voice or a delicate moment (`quiet`), a fuller one for the promise (`full`);
 - one long chord on the end card (`resolve_at`), then silence.
 
-| Mood | Tempo | Start from |
-|---|---|---|
-| Upbeat product launch | 100-130 | Plucked bass, marimba, claps |
-| Calm and premium | 70-90 | Piano, soft pad, no drums |
-| Dramatic | 70-95 | Drone, low hits, long silences |
-| Regional or cultural | as the style asks | Its own instruments and scale; use real recordings for ones people know well |
-
-With a track the user has the rights to: `python3 scripts/analyze_track.py track.wav` finds tempo, drops and silences. Set `bpm`, save it as `public/music.wav`, and put the important word on the drop. Change its length by cutting whole bars at a downbeat.
+Run `python3 scripts/check_music.py` on every score. How to study an example, pick chords, build instruments and styles, or use a track the user has the rights to: **[music.md](music.md)**.
 
 ## Effects
 

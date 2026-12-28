@@ -16,7 +16,7 @@ Do the steps in order. Two of them wait for the user: the plan (step 4) and the 
 | 3 | Write the plan: script, look, motion, sound | [references/story.md](references/story.md) |
 | 4 | Crew review loop until everyone passes, then the user approves | [references/review-loop.md](references/review-loop.md) |
 | 5 | Build and show a 3-5 s trailer at 4K 60 fps; ask what to change | below |
-| 6 | Build the film | [references/animation.md](references/animation.md), [references/real-ui.md](references/real-ui.md), [references/sound.md](references/sound.md) |
+| 6 | Build the film | [references/animation.md](references/animation.md), [references/real-ui.md](references/real-ui.md), [references/sound.md](references/sound.md), [references/music.md](references/music.md) |
 | 7 | Render, check, full-crew review of the film, fix, render the part again; repeat until everyone passes | [references/quality.md](references/quality.md), [references/review-loop.md](references/review-loop.md) |
 | 8 | Deliver a numbered draft | below |
 | 9 | Offer to send back what you learned | [references/contribute.md](references/contribute.md) |
@@ -79,7 +79,7 @@ capture/               records the real app at 3x, smoothly
 scripts/               sound effects, music, voice, render, part re-render, checks
 ```
 
-`npm run audio` makes the sound, `npm run dev` opens the preview, and `npx remotion still Film out/f.png --frame=900` gives one frame. Look at stills as you build each scene; never wait for the full render to find a layout bug.
+`npm run audio` makes the sound, `python3 scripts/check_music.py` checks the score, `npm run dev` opens the preview, and `npx remotion still Film out/f.png --frame=900` gives one frame. Look at stills as you build each scene; never wait for the full render to find a layout bug.
 
 The scenes in the template are a working example, not a house style. Replace them. Two films for two products should not look alike.
 

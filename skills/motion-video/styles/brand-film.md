@@ -18,6 +18,6 @@ The viewer feels it first and learns what it is afterwards. One place, one objec
 
 **Motion.** Slow dissolves, drifting camera, light changes. No whips, no flashes, no bounces.
 
-**Sound.** Foley and space. A drone under the voice, one instrument at a time, a bell or breath at the reveal. No whooshes.
+**Sound.** Foley and space. A drone under the voice (`dramatic` or `calm`), one instrument at a time, a bell or breath at the reveal. No whooshes.
 
 **Avoid.** Showing the app before the feeling lands, explaining the metaphor, filling silence.

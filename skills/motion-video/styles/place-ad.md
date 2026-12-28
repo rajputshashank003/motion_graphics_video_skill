@@ -15,7 +15,7 @@ For something you stand in, eat, wear or visit. The place sells; type and light 
 
 **Motion.** Slow pushes in one direction, 4-6% over a shot. Cards and labels settle over the image with a readable shade behind them.
 
-**Sound.** Recorded ambience (wind, birds, street) from the cut onward, under light music. The contrast between city noise and open air is the story.
+**Sound.** Recorded ambience (wind, birds, street) from the cut onward, under light music (`calm`). The contrast between city noise and open air is the story.
 
 **Both shapes.** Build with `useLayout()` from the start and pick footage that survives a 9:16 crop.
 

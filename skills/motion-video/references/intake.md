@@ -23,7 +23,7 @@ Ask everything in **one** message, say that every question is optional, and give
 > 10. **Style**: calm and premium, fast and playful, dramatic, warm? Dark, light or both?
 > 11. **Brand**: colours, fonts, how the name is written and how it is said out loud.
 > 12. **Language**: for the voice, and for the text on screen.
-> 13. **Music**: composed for this film, or the track you sent in question 5?
+> 13. **Music**: composed for this film (upbeat, playful, calm or dramatic), or the track you sent in question 5?
 > 14. **Must show, must avoid**: features that matter most, and anything you never want to see or hear.
 > 15. **Public or private**: will it be published? That decides which music and images are allowed.
 >

@@ -8,6 +8,7 @@ You can't watch a film, but you can look at frames and measure the rest. Do all 
 | Every scene looks right | Open **every** contact sheet it writes | No blank, cut-off or overlapping text |
 | Camera is smooth | `cam_track.py film.mp4 <a> <b>` on each moving stretch, up to 20 s at a time | 0-5 jumps in a push-in; others only at cuts. A pointer crossing a nearly empty, still screen is counted by mistake: look before fixing |
 | Typing matches its sound | `sync_check.py film.mp4 <a> <b> <x y w h>` | 95% within 25 ms |
+| Music does its job | `python3 scripts/check_music.py` | "no problems found", and the user has listened |
 | Voice says the script | `python3 scripts/voice.py verify out/film.mp4` | 95% or more; read each difference |
 | Fast moments | `ffmpeg -ss 11 -t 0.7 -i film.mp4 -vf "scale=480:-1,tile=6x7" -frames:v 1 zoom.png` | Each frame makes sense |
 | UI is the real UI | Still next to a real screenshot | Same fonts, colours, spacing |

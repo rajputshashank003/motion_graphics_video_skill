@@ -72,7 +72,7 @@ npm run render       # out/film.mp4
 ## Good to know
 
 - **Keys** live in `.env`, which git ignores. No key is needed unless you want a generated voice.
-- **Music and effects** in the starter are synthesised by the scripts, so there is nothing to license.
+- **Music and effects** are written in code, so there is nothing to license. The composer has four styles, and [a music guide](skills/motion-video/references/music.md) teaches the agent to study a track it can't hear, write a new one and check it.
 - **Examples are for learning.** The skill takes pace and structure from them, never their music, footage or characters.
 - **Remotion** is free for individuals and small companies; larger ones need [a licence](https://www.remotion.dev/license).
 
