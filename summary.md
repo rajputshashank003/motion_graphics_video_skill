@@ -74,6 +74,6 @@ What this repository is, what each file is for, and what changed. Update it in t
 
 ## Changes
 
-- **Improvements**: loop-engineering skill and "Done means" list; user's stand-in in the crew; weighted scores with a floor for each area; `doctor.py`; `own` music is never overwritten; voice lines aren't paid for twice after a broken connection; peaks over -1 dBFS corrected after encoding; trailers fade out; typing works by visible letters in every script; voices and recordings are git-ignored; checks on every pull request; contribution, security and conduct guides, issue forms; this summary.
+- **Improvements**: loop-engineering skill and "Done means" list; user's stand-in in the crew; weighted scores with a floor for each area; rules for repairing a stuck loop and for not breaking what works; `doctor.py`; `own` music is never overwritten; voice lines aren't paid for twice after a broken connection; peaks over -1 dBFS corrected after encoding; trailers fade out; typing works by visible letters in every script; voices and recordings are git-ignored; checks on every pull request; contribution, security and conduct guides, issue forms; this summary.
 - **Music**: four composer styles, instruments, deeper track analysis, score check, music guide.
 - **First version**: intake, eight styles, trailer, review loops, starter, recorder, render checks, contribution guide.

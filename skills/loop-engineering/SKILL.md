@@ -65,8 +65,16 @@ Read every point. Accept it, change it or decline it with a reason. Then work on
 ## 6. Fix, and go round again
 
 - Change as little as possible, one cause at a time, so you know what helped.
-- Remake only the part that changed, then check **the whole list** again. Fixes break neighbours.
-- Keep every version. If a round makes it worse, go back; don't stack another fix on top.
+- Remake only the part that changed.
+- Keep every version, so you can always go back.
+
+### Never break one thing to fix another
+
+1. **Before** the fix, write down what already works: the lines that are MET, with their numbers, and stills or outputs of the parts nearby.
+2. Ask what else uses the thing you are about to change. A shared file, colour or timing reaches further than the spot you are looking at.
+3. **After** the fix, check the whole list again, not only the line you fixed, and compare with what you wrote down.
+4. If a line that was MET no longer is, the fix is not finished. **Undo it** and find another way; don't stack a second fix on top to hide the damage.
+5. A round counts as better only if something new is met **and** nothing was lost.
 
 ## When to stop
 
@@ -80,7 +88,26 @@ Read every point. Accept it, change it or decline it with a reason. Then work on
 | Three rounds without more lines met | The approach is at its limit | Show the best version, say what it can't reach, offer a different way |
 | Two lines pull against each other | The user has to choose | Show both, recommend one |
 | Reviewers only have taste left | It is done | Deliver, and mention the open points |
-| Five rounds, or the agreed money or time is used up | Limits exist to be kept | Deliver the best version with an honest list |
+| Five rounds, and it still isn't there | Something is wrong with the loop itself | Don't start round six. Repair the loop, below |
+| The agreed money or time is used up | Limits exist to be kept | Show the best version with an honest list, and ask |
+
+### After five rounds: repair the loop
+
+Most work is right within two to four rounds. If five weren't enough, a sixth of the same kind won't be either. The fault is no longer in the work but in how it is being made or judged. Stop changing the work and look for that fault first:
+
+| Suspect | How to test it | Repair |
+|---|---|---|
+| **The contract** | Can two people read a line differently? Do two lines contradict each other? | Rewrite it with the user |
+| **The check** | Run it on a version you know is bad, and on one you know is good. Does it tell them apart? | Build one that does |
+| **A reviewer** | Do they ask for something new each round, contradict themselves, or give points without evidence? | Give them the contract and evidence again, or a fresh reviewer |
+| **You, the maker** | Read the log: the same kind of fix again and again? Did you never state a cause? Are you working from memory instead of the real output? | Start with fresh eyes: a new agent, or read everything again from the top |
+| **A hidden bug** | Does the output change at all when you change the source? Is an old file, cache or wrong version being shown? | Fix the tool first |
+| **The material** | Is the input itself too small, too blurry or wrong? | Get better material |
+| **The approach** | Could this way reach the goal even if everything went right? | Choose another way, and prove it on the smallest part |
+
+Name the fault in one sentence, show the evidence, repair it, and note it in the log. Then start a new count from the last good version. Aim for what the user really wanted; tiredness is no reason to lower the bar. If it is still stuck after a second five, stop and go to the user with what you found, the best version, and two ways forward.
+
+If the fault was in this skill, that is a lesson worth sending back.
 
 Agree on limits before starting if rounds cost money, credits or much time. A loop doesn't widen what you may do: publishing, paying, deleting or sending still needs a yes each time.
 

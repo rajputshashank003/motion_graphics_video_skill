@@ -33,7 +33,8 @@ until every seat returns PASS and every "Done means" line is MET (or ASK THE USE
 - **No endless polishing.** A seat may reopen something it passed only if a later change broke it.
 - **Preferences win.** What the user said in the intake, or about the trailer, beats any seat.
 - **Stuck?** If the same point fails twice after a fix, you fixed the symptom: measure and find the cause. If a round meets no more lines than the one before, change the approach.
-- **Limits.** Usually 2 to 4 rounds are enough. After 5, what is left is a matter of taste: show the user the open points with your recommendation and let them decide. Never claim that everyone passed when they didn't.
+- **Don't break one thing to fix another.** Before a fix, note what passes now, with numbers and stills of the scenes nearby. Afterwards check everything again. If something that passed no longer does, undo the fix and find another way.
+- **Limits.** Usually 2 to 4 rounds are enough. If only taste is left, show the user the open points with your recommendation. If real faults remain after 5 rounds, don't start a sixth: something is wrong with the loop itself. Is a "Done means" line unclear, a check blind, a reviewer moving the goal, an old render being looked at, the recording too poor, the approach wrong? Find it, repair it, then go on from the last good version. If a second five don't get there, take it to the user with what you found. Never claim that everyone passed when they didn't.
 
 ## The crew
 
