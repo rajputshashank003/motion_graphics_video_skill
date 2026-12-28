@@ -1,0 +1,25 @@
+name: Something is wrong
+description: A script fails, a guide is wrong, or a film comes out badly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Please leave out private names, keys and unreleased material.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: The exact command, ideally on a fresh copy of the template, and its output.
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does `npm run doctor` say? Which system and agent do you use?
+  - type: textarea
+    id: cause
+    attributes:
+      label: Do you, or your agent, know the cause or a fix?

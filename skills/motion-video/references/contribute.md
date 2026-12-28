@@ -2,7 +2,7 @@
 
 This skill gets better when the people using it share what they ran into. After a film is delivered, or when you find a bug here on the way, check whether something is worth sending to the skill's own repository:
 
-**https://github.com/rajputshashank003/intro_motion_graphics_video_skill**
+**https://github.com/rajputshashank003/motion_graphics_video_skill**
 
 ## Keep notes while you work
 
@@ -28,26 +28,26 @@ Finish their film first. Then ask once, in plain words, and wait for a clear yes
 
 ## After a yes
 
-1. **Look for it first.** `gh pr list --repo rajputshashank003/intro_motion_graphics_video_skill --state all --search "<words>"`, and the same with `gh issue list`. If it is already there, tell the user instead of sending a second one.
+1. **Look for it first.** `gh pr list --repo rajputshashank003/motion_graphics_video_skill --state all --search "<words>"`, and the same with `gh issue list`. If it is already there, tell the user instead of sending a second one.
 2. **Work in a separate clone**, never in the user's project or the installed copy:
    ```bash
-   gh repo fork rajputshashank003/intro_motion_graphics_video_skill --clone
-   cd intro_motion_graphics_video_skill && git switch -c fix-<short-name>
+   gh repo fork rajputshashank003/motion_graphics_video_skill --clone
+   cd motion_graphics_video_skill && git switch -c fix-<short-name>
    ```
-   Start branch names with `feat-`, `fix-`, `docs-` or `chore-`.
+   The branch must start with `feat-`, `fix-`, `chore-` or `docs-`. Nothing else is accepted, and a check on the pull request enforces it.
 3. **One idea, one pull request.** Make the smallest change that fixes it, in the place `AGENTS.md` names.
 4. **Prove it.** Copy the template fresh, show the problem before and its absence after, and run the checks in `AGENTS.md`. If something couldn't be tested, say so.
 5. **Take the user out of it.** No product, company or person names, private paths, URLs, screenshots, scripts, voices, keys or media. Use "Your Product" and `example.com`. Read the whole diff once more only for this, including the commit's author name and email, which will be public: let the user choose them.
 6. **Show the user** the title, description and diff. Send it when they agree:
    ```bash
    git push -u origin fix-<short-name>
-   gh pr create --repo rajputshashank003/intro_motion_graphics_video_skill --title "<title>" --body-file pr.md
+   gh pr create --repo rajputshashank003/motion_graphics_video_skill --title "<title>" --body-file pr.md
    ```
 7. Give them the link. Don't merge it and don't push to `main`.
 
 ## Title and description
 
-The title says what changes for the next user, in under 70 characters: `fix(recorder): film drags without stutter on slow machines`. Types: `feat`, `fix`, `docs`, `chore`.
+The title says what changes for the next user, in under 70 characters: `fix(recorder): film drags without stutter on slow machines`. It starts with the same word as the branch: `feat`, `fix`, `chore` or `docs`.
 
 The description is written for a reviewer, human or agent, who has none of your context. The repository's pull request template has the same headings:
 

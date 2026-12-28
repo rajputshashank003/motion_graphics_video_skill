@@ -6,8 +6,9 @@ import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoCon
 import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
 import { loadFont as loadSans } from '@remotion/google-fonts/Inter';
 import { loadFont as loadSerif } from '@remotion/google-fonts/Newsreader';
-import { BRAND, FPS, typedCount, type Typing } from './timeline';
+import { BRAND, FPS, letters, typedCount, type Typing } from './timeline';
 
+// Latin letters only. For another script add its subset, or its Noto font, or the film falls back to a system font.
 export const SANS = loadSans('normal', { weights: ['400', '500', '600'], subsets: ['latin'] }).fontFamily;
 export const SERIF = loadSerif('normal', { weights: ['400', '500'], subsets: ['latin'] }).fontFamily;
 loadSerif('italic', { weights: ['400'], subsets: ['latin'] });
@@ -124,11 +125,12 @@ export const Words: React.FC<{ t: number; text: string; t0: number; times?: numb
 };
 /** Typed text with a caret. Its key sounds come from keyTimes() of the same Typing. */
 export const Typed: React.FC<{ t: number; typing: Typing; caret?: string; until?: number }> = ({ t, typing, caret = BRAND.accent, until = Infinity }) => {
+	const all = letters(typing.text);
 	const n = typedCount(t, typing);
-	const busy = n > 0 && n < typing.text.length;
+	const busy = n > 0 && n < all.length;
 	return (
 		<>
-			{typing.text.slice(0, n)}
+			{all.slice(0, n).join('')}
 			{t < until ? <span style={{ display: 'inline-block', width: '0.08em', height: '1em', marginLeft: '0.06em', verticalAlign: '-0.12em', background: caret, opacity: busy || Math.floor(t * 2) % 2 === 0 ? 1 : 0 }} /> : null}
 		</>
 	);

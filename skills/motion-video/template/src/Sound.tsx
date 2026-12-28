@@ -6,12 +6,12 @@ import { END } from './scenes/End';
 import { HOOK } from './scenes/Hook';
 import { REVEAL } from './scenes/Reveal';
 import { WALL } from './scenes/Wall';
-import { DURATION_S, FPS, VOICE, keyTimes, scene, type Typing } from './timeline';
+import { DURATION_S, FPS, VOICE, keyTimes, letters, scene, type Typing } from './timeline';
 
 type Cue = [file: string, at: number, volume: number];
 
 // one sound per character, cycling through five slightly different keys; the space bar is lower
-const keys = (ty: Typing): Cue[] => keyTimes(ty).map((at, i) => [ty.text[i] === ' ' ? 'space' : `key_${((i * 3) % 5) + 1}`, at, 0.32 + ((i * 7) % 5) * 0.02]);
+const keys = (ty: Typing, text = letters(ty.text)): Cue[] => keyTimes(ty).map((at, i) => [text[i] === ' ' ? 'space' : `key_${((i * 3) % 5) + 1}`, at, 0.32 + ((i * 7) % 5) * 0.02]);
 
 const CUES: Cue[] = [
 	...keys(HOOK.line),

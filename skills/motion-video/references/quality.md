@@ -18,7 +18,7 @@ Then the full crew judges the film ([review-loop.md](review-loop.md)). Fix, rend
 
 ## Reading the numbers
 
-- `check_film.py` reports glitched frames by number: `python3 scripts/patch_frames.py Film out/film.mp4 1234 --scale=2` renders those again as stills and splices them in. Run the check again afterwards.
+- `check_film.py` reports glitched frames by number: `python3 scripts/patch_frames.py Film out/film.mp4 1234` (add `--scale=2` for a 4K film) renders those again as stills and splices them in. Run the check again afterwards.
 - If a metric passes and the user still sees a problem, the metric is wrong. Find one that shows the problem on the bad draft first, then fix until it doesn't. Three drafts were once lost to a repeated-frame counter that could not see judder.
 - When the user reports a time ("laggy at 0:32"), reproduce it there with a zoomed sheet and a measurement before changing anything. Name the cause, then fix it.
 
@@ -28,4 +28,4 @@ Then the full crew judges the film ([review-loop.md](review-loop.md)). Fix, rend
 - 60 fps for UI and camera work; 30 fps is enough for calm narrated films and half the render time.
 - A minute at 4K 60 can take 30-45 minutes on a laptop. Check at 1080p first, and render long jobs in the background.
 - Upload the 4K file to YouTube; 1080p is right for X, LinkedIn and chat apps.
-- Keep renders, generated sound, recordings and `.env` out of git; the template's `.gitignore` does.
+- Renders, generated sound, voice files, recordings and `.env` stay out of git; the template's `.gitignore` sees to it. Back up the voice files yourself.

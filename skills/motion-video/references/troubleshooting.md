@@ -17,11 +17,13 @@
 | A word animates 30 s early | The phrase occurs twice | Pass `nth` to `spoken()` |
 | "not in the voiceover" | The transcript spells it differently | Look at the words in `src/voice.json` |
 | "mm" or a click before a word | A pause was cut mid-consonant | Cut at the quietest point |
-| Peak above 0 dBFS after export | AAC overshoot | Keep the limiter at -3 dBFS |
+| Peak above 0 dBFS after export | AAC overshoot, up to 3.5 dB on soft, dense music | `render_film.sh` measures and corrects it; do the same if you export by hand |
 | Music muted online | Matched to a copyrighted track | Use the original score |
 | Certificate errors in Python on macOS | python.org builds have no root certificates | `voice.py` falls back to the system's; or run "Install Certificates.command" |
-| `module numpy not found` | Not installed | `python3 -m pip install numpy`, in a virtual environment if needed |
+| `module numpy not found` | Not installed, or the virtual environment isn't active | `python3 -m venv .venv && source .venv/bin/activate && pip install numpy`. A plain `pip install` is refused by Homebrew's and Debian's Python |
 | A replayed page shows animations at their end in the first frame | The compositor draws paused animations by itself | `replay()` writes the values into plain styles; if you drive animations yourself, do the same |
+| Letters show as boxes or in a plain font | The template loads Latin letters only | Add the script's subset or Noto font in `kit.tsx` |
+| The user's music was replaced | `npm run audio` composed over it | Set `music.style` to `own` |
 | Colours differ between recordings | The theme follows the system | Set `colorScheme` in `film_page()` |
 | An overlay draws in the middle of a scene but not at its start | State depends on earlier frames | Make it a function of `t` |
 | `inputRange must be strictly monotonically increasing` | Two keyframes at one time | Use `ramp()`, which allows it, or move one |

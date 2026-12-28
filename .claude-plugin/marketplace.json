@@ -1,5 +1,5 @@
 {
   "name": "motion-video-skills",
   "owner": { "name": "rajputshashank003" },
-  "plugins": [{ "name": "motion-video", "source": "./", "description": "Make and review motion-graphics videos in code." }]
+  "plugins": [{ "name": "motion-video", "source": "./", "description": "Make and review motion-graphics videos in code, in a loop until it is what the user asked for." }]
 }

@@ -132,4 +132,4 @@ Last, **ask the user to listen**, in the trailer already, with a real question: 
 4. Prefer an instrumental: sung words fight a narrator.
 5. `check_music.py` still applies, though `stop_before` won't match unless you cut the silences in. Set it to `[]` if the track has none.
 
-Don't run `npm run audio` or `compose_music.py` afterwards: they write the same file.
+Set `music.style` to `own` first. Then no script writes over the track.

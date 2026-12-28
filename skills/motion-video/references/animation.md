@@ -41,7 +41,7 @@ Use two or three of them in a film, not all.
 
 ## Type
 
-One display face for the story, the product's own font for UI, a mono face for commands and URLs. Sentence case. At least 40 px at 1080p for anything that must be read, 60 px on vertical. Emphasise one word a line.
+The template loads Latin letters only: for another script add that subset, or its Noto font, in `kit.tsx`, and look at a still. One display face for the story, the product's own font for UI, a mono face for commands and URLs. Sentence case. At least 40 px at 1080p for anything that must be read, 60 px on vertical. Emphasise one word a line.
 
 ## Smoothness
 

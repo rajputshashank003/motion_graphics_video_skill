@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "remotion studio",
+    "doctor": "python3 scripts/doctor.py",
     "types": "tsc --noEmit -p .",
     "audio": "python3 scripts/make_sfx.py && python3 scripts/compose_music.py",
     "still": "remotion still Film out/still.png",
