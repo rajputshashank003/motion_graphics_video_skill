@@ -7,14 +7,14 @@ description: Make motion-graphics videos in code from start to finish - product 
 
 You write the film as code: React scenes rendered by Remotion, sound composed in Python, everything on one clock. Nothing is dragged on a timeline by hand, so any frame can be measured, fixed and rendered again.
 
-Do the steps in order. Two of them wait for the user: the plan (step 4) and the trailer (step 5). Read a reference file when its step comes up, not before.
+Do the steps in order. Two of them wait for the user: the script and plan (step 4) and the trailer (step 5). Read a reference file when its step comes up, not before.
 
 | Step | What | Read |
 |---|---|---|
 | 1 | Ask the intake questions, once | [references/intake.md](references/intake.md) |
 | 2 | Learn the product, choose a style | [styles/README.md](styles/README.md), then that one style |
 | 3 | Write the plan: script, look, motion, sound | [references/story.md](references/story.md) |
-| 4 | Crew review loop until everyone passes, then the user approves | [references/review-loop.md](references/review-loop.md) |
+| 4 | Crew review loop until everyone passes, then the user checks the script and approves | [references/review-loop.md](references/review-loop.md) |
 | 5 | Build and show a 3-5 s trailer at 4K 60 fps; ask what to change | below |
 | 6 | Build the film | [references/animation.md](references/animation.md), [references/real-ui.md](references/real-ui.md), [references/sound.md](references/sound.md), [references/music.md](references/music.md) |
 | 7 | Render, check, full-crew review, fix, render the part again; repeat until it is what the user asked for | [references/quality.md](references/quality.md), [references/review-loop.md](references/review-loop.md) |
@@ -43,7 +43,17 @@ It needs Node 20+, Python 3.10+ with `numpy`, `ffmpeg` and `bash` (on Windows, u
 
 Before any animation is built, the plan is reviewed by a crew: **director, writer, design engineer, sound designer, QA, first-time viewer** and **the user's stand-in**. They judge it against the "Done means" list in `PLAN.md`: every wish of the user, written so that it can be checked. Each returns PASS or a list of concrete fixes. You fix them and send the plan round again, until every seat passes the same version and every line is met. The same crew reviews the trailer, and a larger one judges the finished film (step 7). The rules, prompts and limits are in [references/review-loop.md](references/review-loop.md).
 
-Then show the user the script, the scene table and the "Done means" list, and wait for a yes.
+### The user has the last word on the script
+
+The crew passing the script does not make it final. Before anything is built or any voice is made, show the user:
+
+1. **The whole script, word for word**: every spoken line and every line on screen, scene by scene with times. Not a summary.
+2. What the crew changed in it, and why, in a line or two.
+3. The scene table and the "Done means" list.
+
+Then ask: **"Is this the script you want? Tell me any line to change, cut or add."** Wait for a clear yes. If they change something, use their words, check that it still fits the time and is true, and show the changed lines again. Repeat until they say yes, then write "Script approved" with the version and date in `PLAN.md`.
+
+From then on the words are locked. If a later review wants to change one, ask the user first.
 
 ## 5. The trailer comes before the film
 
@@ -63,14 +73,14 @@ Building a full film and then learning that the user wanted something else is th
    - Anything you never want to see in the full film?
 5. Write the answers under "Preferences" in `PLAN.md`, and as new lines under "Done means". If the look changed, make a new trailer. Build the full film only after a yes.
 
-If the user can't be asked (an unattended run), say so in the delivery note, keep the trailer beside the film and go on with the defaults.
+If the user can't be asked (an unattended run), say in the delivery note that nobody approved the script or the trailer, keep both beside the film and go on with the defaults.
 
 ## 6. Build
 
-`film.json` is the one clock: tempo, scene lengths in beats, trailer cuts, music stops and voice lines. `src/timeline.ts` and the Python scripts both read it.
+`film.json` is the one clock: shape, tempo, scene lengths in beats, trailer cuts, music stops and voice lines. Set `shape` to `tall` for 9:16 before the trailer, so the user approves the shape they will get. `src/timeline.ts` and the Python scripts both read it.
 
 ```
-film.json              brand, tempo, scenes, trailer, music, voice lines
+film.json              brand, shape, tempo, scenes, trailer, music, voice lines
 src/timeline.ts        beats and spoken words -> film seconds; typing and its key sounds
 src/kit.tsx            camera, springs, type, cursor, devices, backdrops
 src/scenes/*.tsx       one file per scene; each exports its moments (HOOK, DEMO...)
@@ -92,10 +102,12 @@ bash scripts/render_film.sh                               # 1080p draft
 SCALE=2 NAME=film-4k bash scripts/render_film.sh          # 4K master and a 1080p copy
 python3 scripts/check_film.py out/film.mp4                # and look at the contact sheets it writes
 python3 scripts/cam_track.py out/film.mp4 8 14            # is the camera smooth?
-python3 scripts/sync_check.py out/film.mp4 0.4 2.2 500 480 920 120   # do the keys match the letters?
+python3 scripts/sync_check.py out/film.mp4 0.4 2.0 500 480 920 120   # do the keys match the letters?
 ```
 
-Never say a film is good because it rendered. Look at the sheets and run the measurements. Then the **full crew** judges the film: the seven from the plan plus editor, motion designer, art director, UI/UX designer, marketing lead, brand owner, accessibility reviewer and a skeptic. Each says PASS or suggests fixes with exact times, and scores its area: every area needs 8 of 10 and the weighted total 8.5.
+The times and the text box above belong to the example film: measure your own on a still. Each script exits with an error when its limit is missed, and that is a blocker until it is fixed or explained.
+
+Never say a film is good because it rendered. Look at the sheets and run the measurements. Then the **full crew** judges the film: the seven from the plan plus editor, motion designer, art director, UI/UX designer, marketing lead, brand owner, accessibility reviewer and the skeptical buyer. Each says PASS or suggests fixes with exact times, and scores its area: every area needs 8 of 10 and the weighted total 8.5.
 
 You read every suggestion, decide which are right, fix the cause and render again. When only the picture inside one scene changed, render just that part:
 

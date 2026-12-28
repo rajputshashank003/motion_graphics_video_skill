@@ -17,6 +17,7 @@ export const DEMO = { focus: beat('demo', 2), send: beat('demo', 7) };
 - **Overlap.** The next move starts before the last one ends. Waiting for each to finish looks like slides.
 - **Long movement, short fades.** Position 0.5-0.9 s with a strong ease-out; opacity 0.15-0.3 s.
 - **Uneven stagger.** `Math.pow(i, 0.85) * step`: a run of items speeds up slightly, as a hand would.
+- **Vary on purpose.** If every headline rises from below and every card slides in from the right, the film looks generated. Give each kind of thing its own way in, keep it, and let one or two moments break the pattern.
 - **Everything has a reason to move.** A menu grows from its button, a theme flip starts at the toggle (`CircleReveal`), a card flies to where it is used next.
 - **Stillness.** Hold the important frame. After a loud passage, one quiet second is the strongest effect there is.
 - **Match cuts.** Carry a shape, colour or position across the cut.

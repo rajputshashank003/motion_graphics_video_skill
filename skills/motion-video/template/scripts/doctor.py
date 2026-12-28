@@ -11,6 +11,8 @@ import shutil
 import subprocess
 import sys
 
+from check_config import problems
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 missing, notes = [], []
 
@@ -41,6 +43,7 @@ if not (ROOT / "node_modules" / "remotion").exists():
     missing.append("the packages: npm install")
 
 film = json.loads((ROOT / "film.json").read_text())
+wrong = problems(film)
 free = shutil.disk_usage(ROOT).free / 1e9
 if free < 10:
     notes.append(f"only {free:.0f} GB free: 4K renders and recordings take several GB")
@@ -52,12 +55,14 @@ if not (ROOT / "public" / "sfx" / "click.wav").exists() or not (ROOT / "public" 
 env = ROOT / ".env"
 has_key = os.environ.get("ELEVENLABS_API_KEY") or (env.exists() and re.search(r"^ELEVENLABS_API_KEY=\S", env.read_text(), re.M))
 notes.append("ElevenLabs key found" if has_key else "no ElevenLabs key: fine, unless you want a generated voice")
-if has_key and not film["voice"]["voice_id"]:
+if has_key and not film.get("voice", {}).get("voice_id"):
     notes.append("no voice chosen yet: python3 scripts/voice.py voices")
 
 for m in missing:
     print("MISSING:", m)
+for w in wrong:
+    print("PROBLEM in film.json:", w)
 for n in notes:
     print("note:", n)
-print("not ready" if missing else "ready")
-sys.exit(bool(missing))
+print("not ready" if missing or wrong else "ready")
+sys.exit(bool(missing or wrong))

@@ -15,6 +15,7 @@ export const Film: React.FC = () => (
 	<AbsoluteFill style={{ background: BRAND.bg, overflow: 'hidden' }}>
 		{SCENES.map(({ id, start, end }) => {
 			const Scene = COMPONENTS[id];
+			if (!Scene) throw new Error(`film.json has a scene "${id}" that Film.tsx doesn't know: add it to COMPONENTS and SceneId`);
 			const from = Math.round(start * FPS);
 			return (
 				<Sequence key={id} name={id} from={from} durationInFrames={Math.round(end * FPS) - from}>

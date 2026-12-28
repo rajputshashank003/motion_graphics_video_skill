@@ -70,10 +70,10 @@ You also need Node 20+, Python 3.10+ with `numpy`, `ffmpeg`, and Chrome if you w
    - any video or audio you have the rights to and want used exactly as it is
    - audience, length, shape, style and ending
 2. **Plan.** Script, scenes, look, motion and sound, with the proof for every claim.
-3. **Review loop.** Your wishes become a "Done means" list that can be checked. A director, writer, design engineer, sound designer, QA, first-time viewer and your stand-in review the plan against it. It is fixed and sent round again until all of them pass the same version. Then you approve it.
+3. **Review loop.** Your wishes become a "Done means" list that can be checked. A director, writer, design engineer, sound designer, QA, first-time viewer and your stand-in review the plan against it. It is fixed and sent round again until all of them pass the same version. Then you read the whole script, change any line you like, and approve it.
 4. **Trailer.** 3 to 5 seconds at 4K 60 fps, so you can see and hear what is coming and say what you prefer.
 5. **Film.** Built on one clock, so cuts, key presses and words land with their sounds.
-6. **Checks, then the crew again.** Glitched frames, camera smoothness, typing sync and loudness are measured. Then up to 15 seats (director, editor, motion designer, art director, marketing lead, a skeptic and more) judge the finished film and suggest fixes. The agent fixes what is right, renders only the part that changed, and repeats until every seat passes and every line of your list is met with proof.
+6. **Checks, then the crew again.** Glitched frames, camera smoothness, typing sync and loudness are measured. Then up to 15 seats (director, editor, motion designer, art director, marketing lead, a skeptical buyer and more) judge the finished film and suggest fixes. The agent fixes what is right, renders only the part that changed, and repeats until every seat passes and every line of your list is met with proof.
 
 ## Try the starter without an agent
 

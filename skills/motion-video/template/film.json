@@ -10,6 +10,7 @@
     "ink": "#f7f5f0",
     "muted": "#a1a1aa"
   },
+  "shape": "wide",
   "fps": 60,
   "bpm": 120,
   "scenes": [
