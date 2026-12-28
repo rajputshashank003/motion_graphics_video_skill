@@ -34,7 +34,7 @@ Finish their film first. Then ask once, in plain words, and wait for a clear yes
    gh repo fork rajputshashank003/motion_graphics_video_skill --clone
    cd motion_graphics_video_skill && git switch -c fix-<short-name>
    ```
-   Start branch names with `feat-`, `fix-`, `docs-` or `chore-`.
+   The branch must start with `feat-`, `fix-`, `chore-` or `docs-`. Nothing else is accepted, and a check on the pull request enforces it.
 3. **One idea, one pull request.** Make the smallest change that fixes it, in the place `AGENTS.md` names.
 4. **Prove it.** Copy the template fresh, show the problem before and its absence after, and run the checks in `AGENTS.md`. If something couldn't be tested, say so.
 5. **Take the user out of it.** No product, company or person names, private paths, URLs, screenshots, scripts, voices, keys or media. Use "Your Product" and `example.com`. Read the whole diff once more only for this, including the commit's author name and email, which will be public: let the user choose them.
@@ -47,7 +47,7 @@ Finish their film first. Then ask once, in plain words, and wait for a clear yes
 
 ## Title and description
 
-The title says what changes for the next user, in under 70 characters: `fix(recorder): film drags without stutter on slow machines`. Types: `feat`, `fix`, `docs`, `chore`.
+The title says what changes for the next user, in under 70 characters: `fix(recorder): film drags without stutter on slow machines`. It starts with the same word as the branch: `feat`, `fix`, `chore` or `docs`.
 
 The description is written for a reviewer, human or agent, who has none of your context. The repository's pull request template has the same headings:
 

@@ -12,7 +12,7 @@ Thank you for helping. Fixes, lessons from real films, new styles, instruments a
 
 ```bash
 gh repo fork rajputshashank003/motion_graphics_video_skill --clone
-cd motion_graphics_video_skill && git switch -c fix-short-name      # feat-, fix-, docs- or chore-
+cd motion_graphics_video_skill && git switch -c fix-short-name      # feat-, fix-, chore- or docs-
 cd skills/motion-video/template && npm install
 python3 -m venv .venv && source .venv/bin/activate && pip install numpy
 npm run doctor
@@ -22,6 +22,7 @@ npm run doctor
 
 ## What makes a good change
 
+- **The right name.** The branch starts with `feat-`, `fix-`, `chore-` or `docs-`, and the title with the same word: `fix: ...`. Other names fail the check.
 - **One idea.** Two ideas are two pull requests.
 - **True for other people's films**, not only yours.
 - **Plain words.** Someone who has never made a video should understand it. Say what to do and why, briefly.

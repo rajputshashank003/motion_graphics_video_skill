@@ -1,6 +1,7 @@
 name: checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 permissions:
@@ -10,6 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: branch and title start with feat, fix, chore or docs
+        if: github.event_name == 'pull_request'
+        env: # through the environment, so a name can't run as a command
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          kind="${BRANCH%%-*}"
+          [[ "$BRANCH" =~ ^(feat|fix|chore|docs)-[a-z0-9._-]+$ ]] || { echo "::error::branch '$BRANCH' must start with feat-, fix-, chore- or docs-"; exit 1; }
+          [[ "$TITLE" =~ ^$kind(\([a-z0-9-]+\))?:\ .+ ]] || { echo "::error::the title must start with '$kind: ', like the branch"; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

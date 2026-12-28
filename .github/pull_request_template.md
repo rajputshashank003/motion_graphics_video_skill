@@ -18,6 +18,7 @@
 <!-- The files or lines where a mistake would hurt most. -->
 
 ## Checklist
+- [ ] Branch starts with `feat-`, `fix-`, `chore-` or `docs-`, and the title with the same word
 - [ ] One idea, smallest change that does it
 - [ ] Tried on a fresh copy of `skills/motion-video/template`
 - [ ] `npm run types` passes; if the template changed, the trailer and film render and `check_film.py` finds no problems
