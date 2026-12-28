@@ -64,7 +64,7 @@ A seat that hasn't looked can't pass. Prepare once per version and give everyone
 - the numbers: `check_film.py`, `cam_track.py`, `sync_check.py`
 - the scene table with times, the cue list, and the user's preferences
 
-Nobody in the crew can hear. The sound seat works from cue times, levels and `music.wav` analysis, and says so. Ask the user to listen.
+Nobody in the crew can hear. The sound seat works from cue times, levels, `analyze_track.py` and `check_music.py` on `public/music.wav`, and says so. Ask the user to listen.
 
 ## What a seat returns
 

@@ -17,7 +17,7 @@ A fast, confident tour of real software. Music-driven, with the interface as the
 
 **Motion.** Push in on the click, pull back for the result. Real recordings for anything that drags, streams or opens. Named cursors when two people or devices are involved. The answer appears where the question was.
 
-**Sound.** Plucked, bouncy, 100-130 bpm. A key sound per letter. A full stop before each reveal. A long chord at the end.
+**Sound.** Plucked, bouncy, 100-130 bpm (`upbeat`). A key sound per letter. A full stop before each reveal. A long chord at the end.
 
 **Words.** 4-8 a line. "One question. Every answer, with its source."
 

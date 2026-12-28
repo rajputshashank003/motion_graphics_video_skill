@@ -8,6 +8,6 @@ Words are the picture. For teasers, events, manifestos, or a product with nothin
 
 **Motion.** Choose one grammar and keep to it: words slam on hits, or slide along one axis, or swap in place. Mask words behind each other, stretch one to the edge, let a letter become a shape. Read time still matters: 0.3 s a word.
 
-**Sound.** Rhythm first. Each word lands on a drum or key hit. Leave one bar almost silent.
+**Sound.** Rhythm first (`playful` or `upbeat`). Each word lands on a drum or key hit. Leave one bar almost silent.
 
 **Avoid.** Random directions, a different effect for every word, glows and gradients on everything, long sentences.

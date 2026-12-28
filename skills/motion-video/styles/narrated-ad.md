@@ -19,6 +19,6 @@ A calm, premium voice tells one person's problem and its end. The picture follow
 
 **Motion.** Headline words appear as they are spoken, the key word highlighted. Numbers count. Taps show a ripple exactly on the real button.
 
-**Sound.** The voice clearly on top; warm, sparse music. Choose instruments the audience knows from home.
+**Sound.** The voice clearly on top; warm, sparse music (`calm`, with the scenes that explain in `quiet`). Choose instruments the audience knows from home.
 
 **Avoid.** Talking to the wrong person, invented percentages, speeding up the voice, captions that repeat the narration word for word in the same language while other text is on screen.
