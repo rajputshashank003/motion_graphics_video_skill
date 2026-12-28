@@ -17,6 +17,13 @@ The viewer is whoever has to say yes. If the buyer runs a business, show their c
 
 Start moving on frame 1. Open with something the viewer recognises, not a logo. No fade-in from black longer than half a second.
 
+Many feeds start a film small and muted, and may show its first frame as the still. So frame 1 already holds the subject or the first words, never an empty background waiting for them, and the words on screen tell the story without sound. If a voice opens the film, put the picture there before its first word.
+
+## Pay back what you set up
+
+- **Answer each problem, in order.** Three pains in the opening become three scenes later, each the mirror of its pain: "tools nobody opens" returns as "see the seats nobody uses". A pain with no answer goes, and so does an answer nobody asked for.
+- **Bring a number back.** If the problem adds up to an amount, show the same amount inside the product when it appears. The viewer sees that it is their problem on that screen.
+
 ## The script
 
 - About 2 to 2.3 spoken words a second, pauses included: 60 to 70 words for 30 seconds. Fewer is better.
