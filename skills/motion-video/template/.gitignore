@@ -1,0 +1,13 @@
+.env
+node_modules/
+out/
+ref/
+capture/test-results/
+scripts/__pycache__/
+# generated; rebuild with the scripts
+public/music.wav
+public/sfx/
+public/voiceover-master.wav
+# files from the skill's own example recording
+public/motion/example.*
+public/ui/

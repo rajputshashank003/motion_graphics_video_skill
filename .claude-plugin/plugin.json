@@ -1,0 +1,8 @@
+{
+  "name": "motion-video",
+  "description": "Make motion-graphics videos in code: launch films, ads, reels and demos, from the first question to a checked 4K 60 fps render.",
+  "version": "1.0.0",
+  "author": { "name": "rajputshashank003" },
+  "license": "MIT",
+  "keywords": ["video", "motion-graphics", "remotion", "launch-video", "ads", "reels"]
+}

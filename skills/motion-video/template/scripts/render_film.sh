@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Type-check, render, level the sound to -14 LUFS with a true-peak ceiling, and save a poster.
+#   bash scripts/render_film.sh                                   1080p draft
+#   SCALE=2 NAME=film-4k bash scripts/render_film.sh              4K master, plus a 1080p copy scaled down from it
+#   COMP=Trailer NAME=trailer SCALE=2 bash scripts/render_film.sh the 3 to 5 s trailer at 4K 60 fps
+#   COMP=FilmVertical NAME=film-9x16 bash scripts/render_film.sh  vertical
+# CRF (default 16) sets the quality and CONCURRENCY the browser tabs; use CONCURRENCY=1 if 4K frames come out with holes.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+COMP=${COMP:-Film}; NAME=${NAME:-film}; SCALE=${SCALE:-1}; RAW="out/$NAME.raw.mp4"; OUT="out/$NAME.mp4"
+mkdir -p out
+[ -f public/music.wav ] || python3 scripts/compose_music.py
+[ -f public/sfx/click.wav ] || python3 scripts/make_sfx.py
+npx tsc --noEmit -p .
+npx remotion render "$COMP" "$RAW" --scale="$SCALE" --crf="${CRF:-16}" --audio-bitrate=320k ${CONCURRENCY:+--concurrency=$CONCURRENCY} --log=error
+
+# a gain to -14 LUFS, then a 4x-oversampled limiter: AAC overshoots by up to 2 dB, so the ceiling sits at -3 dBFS
+loudness() { ffmpeg -nostats -i "$1" -vn -af "$2ebur128" -f null - 2>&1 | awk '/^ *I:/{v=$2} END{print v}'; }
+LIMIT="aresample=192000,alimiter=limit=0.7:attack=1:release=60:level=false,aresample=48000"
+gain=$(python3 -c "print(round(-14 - ($(loudness "$RAW" "")), 2))")
+after=$(loudness "$RAW" "volume=${gain}dB,$LIMIT,")
+gain=$(python3 -c "print(round($gain + min(3, max(0, -14 - ($after))), 2))") # what the limiter took off
+ffmpeg -v error -y -i "$RAW" -c:v copy -af "volume=${gain}dB,$LIMIT" -c:a aac -b:a 256k -movflags +faststart "$OUT"
+rm "$RAW"
+if [ "$SCALE" != 1 ]; then # scaling a 4K render down is visibly sharper than rendering 1080p
+	ffmpeg -v error -y -i "$OUT" -vf "scale=iw/$SCALE:ih/$SCALE:flags=lanczos" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a copy -movflags +faststart "out/$NAME-1080.mp4"
+fi
+ffmpeg -v error -y -sseof -1.5 -i "$OUT" -frames:v 1 "out/$NAME-poster.jpg"
+echo "wrote $OUT (sound raised ${gain} dB)"

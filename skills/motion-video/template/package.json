@@ -1,0 +1,29 @@
+{
+  "name": "motion-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "types": "tsc --noEmit -p .",
+    "audio": "python3 scripts/make_sfx.py && python3 scripts/compose_music.py",
+    "still": "remotion still Film out/still.png",
+    "trailer": "COMP=Trailer NAME=trailer SCALE=2 bash scripts/render_film.sh",
+    "render": "bash scripts/render_film.sh",
+    "check": "python3 scripts/check_film.py",
+    "record": "playwright test -c capture/playwright.config.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.18",
+    "typescript": "~5.7.3"
+  }
+}

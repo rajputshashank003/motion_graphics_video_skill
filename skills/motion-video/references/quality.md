@@ -1,0 +1,30 @@
+# Checking a render
+
+You can't watch a film, but you can look at frames and measure the rest. Do all of this on the final file, every draft.
+
+| Check | How | Good |
+|---|---|---|
+| Size, gaps, glitches, loudness | `python3 scripts/check_film.py out/film.mp4` | "no problems found" |
+| Every scene looks right | Open **every** contact sheet it writes | No blank, cut-off or overlapping text |
+| Camera is smooth | `cam_track.py film.mp4 <a> <b>` on each moving stretch, up to 20 s at a time | 0-5 jumps in a push-in; others only at cuts. A pointer crossing a nearly empty, still screen is counted by mistake: look before fixing |
+| Typing matches its sound | `sync_check.py film.mp4 <a> <b> <x y w h>` | 95% within 25 ms |
+| Voice says the script | `python3 scripts/voice.py verify out/film.mp4` | 95% or more; read each difference |
+| Fast moments | `ffmpeg -ss 11 -t 0.7 -i film.mp4 -vf "scale=480:-1,tile=6x7" -frames:v 1 zoom.png` | Each frame makes sense |
+| UI is the real UI | Still next to a real screenshot | Same fonts, colours, spacing |
+| Words | Read every word on screen aloud | No typos, right name, right URL |
+
+Then the full crew judges the film ([review-loop.md](review-loop.md)). Fix, render the part or the whole, and check **everything** again: a fix in one scene often moves another.
+
+## Reading the numbers
+
+- `check_film.py` reports glitched frames by number: `python3 scripts/patch_frames.py Film out/film.mp4 1234 --scale=2` renders those again as stills and splices them in. Run the check again afterwards.
+- If a metric passes and the user still sees a problem, the metric is wrong. Find one that shows the problem on the bad draft first, then fix until it doesn't. Three drafts were once lost to a repeated-frame counter that could not see judder.
+- When the user reports a time ("laggy at 0:32"), reproduce it there with a zoomed sheet and a measurement before changing anything. Name the cause, then fix it.
+
+## Output
+
+- Render at 4K and scale down for 1080p; it is visibly sharper than rendering 1080p. `render_film.sh` does both.
+- 60 fps for UI and camera work; 30 fps is enough for calm narrated films and half the render time.
+- A minute at 4K 60 can take 30-45 minutes on a laptop. Check at 1080p first, and render long jobs in the background.
+- Upload the 4K file to YouTube; 1080p is right for X, LinkedIn and chat apps.
+- Keep renders, generated sound, recordings and `.env` out of git; the template's `.gitignore` does.

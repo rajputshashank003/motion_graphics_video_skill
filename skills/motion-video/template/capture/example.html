@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Example app</title>
+<style>
+	:root { color-scheme: light dark; font: 18px system-ui; --line: light-dark(#ddd, #333); --bg: light-dark(#fff, #111115); }
+	body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 10px var(--side, 320px); background: var(--bg); }
+	main { padding: 60px 8%; } [role='separator'] { background: var(--line); cursor: col-resize; } aside { padding: 60px 24px; }
+	form { display: flex; gap: 10px; } input { flex: 1; min-width: 0; font: inherit; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; }
+	button { font: inherit; padding: 0 22px; border: 0; border-radius: 12px; background: #4f6fe8; color: #fff; }
+	#answer { margin-top: 30px; padding: 20px; border-radius: 14px; background: light-dark(#f2f2f5, #1c1c22); opacity: 0; transform: translateY(20px); transition: 0.4s; }
+	#answer.on { opacity: 1; transform: none; }
+	@media (max-width: 600px) { body { display: block; } aside, [role='separator'] { display: none; } }
+</style>
+<main><h1>Good morning</h1><form><input aria-label="Message" placeholder="Ask anything" /><button>Send</button></form><div id="answer">Hello! This box slid in with a real CSS transition.</div></main>
+<div role="separator"></div>
+<aside><h2>Notes</h2><p>Drag the bar to resize me.</p><p id="tick">0</p></aside>
+<script>
+	document.querySelector('form').onsubmit = (e) => { e.preventDefault(); document.querySelector('input').value = ''; document.querySelector('#answer').classList.add('on'); };
+	const bar = document.querySelector('[role=separator]');
+	bar.onpointerdown = (e) => { bar.setPointerCapture(e.pointerId); bar.onpointermove = (m) => document.body.style.setProperty('--side', innerWidth - m.clientX + 'px'); };
+	bar.onpointerup = () => (bar.onpointermove = null);
+	let n = 0; setInterval(() => (document.querySelector('#tick').textContent = ++n + ' seconds'), 1000);
+</script>

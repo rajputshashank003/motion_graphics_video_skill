@@ -1,0 +1,85 @@
+# Motion graphics video skill
+
+Give this to your coding agent and ask for a video. It asks a few questions, writes a plan, has that plan reviewed until it holds up, shows you a 3-5 second trailer in 4K, and then makes the whole film: picture, music, sound effects and voice.
+
+Everything is made in code with [Remotion](https://www.remotion.dev), Python and ffmpeg. The skill is plain Markdown and scripts, so any agent that can read files and run commands can use it: Claude Code, Codex, Cursor, Gemini CLI and others.
+
+## What it can make
+
+| Style | Best for |
+|---|---|
+| Product launch film | Announcing software or a big feature |
+| Narrated ad | Convincing one kind of buyer |
+| Brand film | Feeling before features |
+| Vertical reel | Instagram, TikTok, Shorts, a series |
+| Silent detail film | A crafted product whose sound is part of it |
+| Kinetic-type promo | A teaser with nothing to show yet |
+| Place and footage ad | Homes, land, shops, travel, physical products |
+| Feature demo | Release notes, docs, a README |
+
+## Install
+
+**Any agent**, with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add rajputshashank003/intro_motion_graphics_video_skill
+```
+
+**Claude Code**, as a plugin:
+
+```
+/plugin marketplace add rajputshashank003/intro_motion_graphics_video_skill
+/plugin install motion-video@motion-video-skills
+```
+
+**By hand:** clone the repository and tell your agent to read `AGENTS.md`, or copy the folders in `skills/` to where your agent keeps its skills (`~/.claude/skills/` for Claude Code).
+
+You also need Node 20+, Python 3.10+ with `numpy`, `ffmpeg`, and Chrome if you want to film a real app.
+
+## Use
+
+> Make a 30 second launch video for this project.
+
+> Here is a video I like and three screenshots. Make a vertical ad with a narrator.
+
+## What happens
+
+1. **Questions.** All optional:
+   - images, a live URL or a screen recording
+   - whether the agent is in the product's own repository, so it can film the real app itself
+   - an ElevenLabs key, if you want a generated voice
+   - example videos to learn from
+   - any video or audio you have the rights to and want used exactly as it is
+   - audience, length, shape, style and ending
+2. **Plan.** Script, scenes, look, motion and sound, with the proof for every claim.
+3. **Review loop.** A director, writer, design engineer, sound designer, QA and first-time viewer each review it. It is fixed and sent round again until all of them pass the same version. Then you approve it.
+4. **Trailer.** 3 to 5 seconds at 4K 60 fps, so you can see and hear what is coming and say what you prefer.
+5. **Film.** Built on one clock, so cuts, key presses and words land with their sounds.
+6. **Checks, then the crew again.** Glitched frames, camera smoothness, typing sync and loudness are measured. Then up to 14 seats (director, editor, motion designer, art director, marketing lead, a skeptic and more) judge the finished film and suggest fixes. The agent fixes what is right, renders only the part that changed, and repeats until every seat passes.
+
+## Try the starter without an agent
+
+```bash
+cp -R skills/motion-video/template my-video && cd my-video
+npm install
+python3 -m pip install numpy
+npm run audio        # makes the music and sound effects
+npm run dev          # opens the preview
+npm run trailer      # out/trailer.mp4, 4K 60 fps
+npm run render       # out/film.mp4
+```
+
+## Good to know
+
+- **Keys** live in `.env`, which git ignores. No key is needed unless you want a generated voice.
+- **Music and effects** in the starter are synthesised by the scripts, so there is nothing to license.
+- **Examples are for learning.** The skill takes pace and structure from them, never their music, footage or characters.
+- **Remotion** is free for individuals and small companies; larger ones need [a licence](https://www.remotion.dev/license).
+
+## It improves as people use it
+
+When your agent finds a bug in the skill or learns something useful while making your video, it asks whether you'd like to send that back as a pull request. Nothing is sent without your yes. You see the title, description and diff first, and nothing about your project goes in.
+
+Fixes, new styles and lessons by hand are just as welcome. [AGENTS.md](AGENTS.md) says where each belongs.
+
+MIT licensed.

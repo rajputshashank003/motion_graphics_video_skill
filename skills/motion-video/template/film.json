@@ -1,0 +1,46 @@
+{
+  "brand": {
+    "name": "Your Product",
+    "tagline": "One calm place for all of it.",
+    "pill": "Now in beta",
+    "url": "example.com",
+    "accent": "#7c9cff",
+    "accentDeep": "#3f5fd6",
+    "bg": "#0a0a0d",
+    "ink": "#f7f5f0",
+    "muted": "#a1a1aa"
+  },
+  "fps": 60,
+  "bpm": 120,
+  "scenes": [
+    { "id": "hook", "beats": 8 },
+    { "id": "reveal", "beats": 8 },
+    { "id": "demo", "beats": 14 },
+    { "id": "wall", "beats": 8 },
+    { "id": "end", "beats": 8 }
+  ],
+  "trailer": [
+    { "scene": "reveal", "beat": 0, "beats": 3 },
+    { "scene": "demo", "beat": 7, "beats": 4 },
+    { "scene": "end", "beat": 0, "beats": 3 }
+  ],
+  "music": {
+    "groove_from": "reveal",
+    "stop_before": ["reveal", "end"],
+    "stop_beats": 1,
+    "quiet": [],
+    "resolve_at": "end",
+    "chords": [[48, 60, 64, 67, 71], [45, 57, 60, 64, 67], [41, 57, 60, 65, 69], [43, 55, 59, 62, 67]]
+  },
+  "voice": {
+    "voice_id": "",
+    "model_id": "eleven_multilingual_v2",
+    "settings": { "stability": 0.55, "similarity_boost": 0.8 },
+    "lines": [
+      { "id": "l01", "at": 0.6, "text": "Your work lives in twelve different tabs." },
+      { "id": "l02", "at": 4.2, "text": "Meet Your Product." },
+      { "id": "l03", "at": 8.4, "text": "Ask one question… and get the answer, with its sources." },
+      { "id": "l04", "at": 15.4, "text": "Fast. Private. Yours." }
+    ]
+  }
+}
