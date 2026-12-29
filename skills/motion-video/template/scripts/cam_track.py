@@ -1,7 +1,8 @@
 """Measures the camera's real pan and zoom in every frame and counts sudden jumps (judder).
 
-Repeated-frame checks miss judder: a camera that moves 1,1,1,2 steps repeats nothing, but looks broken. This matches a 6x4 grid
-of patches between frames, fits one pan + zoom, and flags frames whose motion differs from their neighbours'.
+Repeated-frame checks miss judder: a camera that moves 1,1,1,2 steps repeats nothing, but looks broken. This matches 24 patches
+between frames, fits one pan + zoom, and flags frames whose motion differs from their neighbours'. It also exits 1 when it could
+not follow the picture: no measurement is not a pass.
 usage: python3 scripts/cam_track.py film.mp4 <start_s> <end_s> [v] [--max=5]      (`v` lists every jump; exits 1 if there are more than --max)
 A smooth push-in shows 0 to 5. Jumps at cuts and clicks are normal, and so are false ones where a pointer or typing crosses a nearly empty, still screen: measure
 between the cuts, and look before you raise --max. Keep it to about 20 s a run.
@@ -17,17 +18,31 @@ if len(args) < 3:
     sys.exit(__doc__)
 most = next((int(v.split("=")[1]) for v in sys.argv if v.startswith("--max=")), 5)
 path, a, b = args[0], float(args[1]), float(args[2])
-vw, vh, fps, _ = info(path)
+vw, vh, fps, dur = info(path)
 W, H = (960, 540) if vw >= vh else (540, 960)
 fr = gray(path, W, H, a, b - a).astype(np.float32)
+if len(fr) < 3:
+    sys.exit(f"nothing to measure from {a:g} to {b:g} s: the film is {dur:.2f} s long")
 P = 96
 nx, ny = (6, 4) if W > H else (4, 6)
-cent = np.array([((gx + 0.5) * W / nx, (gy + 0.5) * H / ny) for gy in range(ny) for gx in range(nx)]).astype(int)
+grid = np.array([((gx + 0.5) * W / nx, (gy + 0.5) * H / ny) for gy in range(ny) for gx in range(nx)]).astype(int)
+fine = np.array([(x, y) for y in range(P // 2, H - P // 2 + 1, P // 3) for x in range(P // 2, W - P // 2 + 1, P // 3)])
 win = np.outer(np.hanning(P), np.hanning(P)).astype(np.float32)
 
 
-def patches(f):
-    p = np.stack([f[y - P // 2 : y + P // 2, x - P // 2 : x + P // 2] for x, y in cent])
+def cut(f, cent):
+    return np.stack([f[y - P // 2 : y + P // 2, x - P // 2 : x + P // 2] for x, y in cent])
+
+
+def spots(f):
+    """where to look: an even grid, or, when only a title or a logo is there, the places that show it"""
+    if (cut(f, grid).std((1, 2)) > 6).sum() >= 12:
+        return grid
+    return fine[np.argsort(-cut(f, fine).std((1, 2)), kind="stable")[: len(grid)]]
+
+
+def patches(f, cent):
+    p = cut(f, cent)
     return np.fft.fft2((p - p.mean((1, 2), keepdims=True)) * win), p.std((1, 2))
 
 
@@ -39,9 +54,9 @@ def subpixel(row, i):
 
 
 motion, valid = [], []
-prev = patches(fr[0])
-for f in fr[1:]:
-    cur = patches(f)
+for before, f in zip(fr, fr[1:]):
+    cent = spots(before)
+    prev, cur = patches(before, cent), patches(f, cent)
     R = cur[0] * np.conj(prev[0])
     corr = np.fft.ifft2(R / (np.abs(R) + 1e-3)).real
     rows = []
@@ -49,7 +64,6 @@ for f in fr[1:]:
         iy, ix = np.unravel_index(np.argmax(corr[k]), (P, P))
         if corr[k, iy, ix] > 0.15 and cur[1][k] > 6:
             rows.append((x - W / 2, y - H / 2, subpixel(corr[k, iy], ix), subpixel(corr[k, :, ix], iy)))
-    prev = cur
     if len(rows) < 6:
         motion.append((0, 0, 0)), valid.append(False)
         continue
@@ -80,6 +94,8 @@ print("jumps in each second:", per)
 if len(args) > 3:
     for i in jumps:
         print(f"{a + (i + 1) / fps:.3f} s  pan x, pan y, zoom % before / at / after:", np.round(m[i - 1 : i + 2], 2).tolist())
+if ok.mean() < 0.5:
+    sys.exit(f"PROBLEM: the picture could be followed in only {ok.mean():.0%} of the frames, so this says nothing about the camera. Choose a stretch with more on screen")
 if len(jumps) > most:
     sys.exit(f"PROBLEM: {len(jumps)} jumps, wanted {most} or fewer")
 print("no problems found")

@@ -1,6 +1,6 @@
 // All sound. Every cue is a time exported by a scene (or by a recording's own log), never a number typed in by ear.
 import type React from 'react';
-import { Audio, Sequence, interpolate, staticFile } from 'remotion';
+import { Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { DEMO } from './scenes/Demo';
 import { END } from './scenes/End';
 import { HOOK } from './scenes/Hook';
@@ -37,14 +37,18 @@ const musicVolume = (frame: number) => {
 	return (0.62 - 0.28 * under) * interpolate(t, [DURATION_S - 0.8, DURATION_S], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 };
 
-export const Sound: React.FC = () => (
-	<>
-		<Audio src={staticFile('music.wav')} volume={musicVolume} />
-		{VOICE.file ? <Audio src={staticFile(VOICE.file)} /> : null}
-		{CUES.map(([file, at, volume], i) => (
-			<Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={FPS * 2} layout='none'>
-				<Audio src={staticFile(`sfx/${file}.wav`)} volume={volume} />
-			</Sequence>
-		))}
-	</>
-);
+export const Sound: React.FC = () => {
+	// from the film's own frame, not a volume callback: that one counts from the start of a trailer cut and dips at the wrong words
+	const music = musicVolume(useCurrentFrame());
+	return (
+		<>
+			<Audio src={staticFile('music.wav')} volume={music} />
+			{VOICE.file ? <Audio src={staticFile(VOICE.file)} /> : null}
+			{CUES.map(([file, at, volume], i) => (
+				<Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={FPS * 2} layout='none'>
+					<Audio src={staticFile(`sfx/${file}.wav`)} volume={volume} />
+				</Sequence>
+			))}
+		</>
+	);
+};

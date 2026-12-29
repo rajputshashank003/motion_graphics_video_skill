@@ -7,8 +7,10 @@ set -euo pipefail
 [ $# -ge 2 ] || { sed -n '2,5p' "$0"; exit 1; }
 video="$1"; out="$2"; mode="${3:-overview}"
 mkdir -p "$out"
-IFS=, read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$video")
-echo "info: ${w}x${h}, $(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$video") fps, $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$video") s"
+ask() { ffprobe -v error -select_streams v:0 -show_entries "$1" -of default=nw=1:nk=1 "$video" | head -1; }
+w=$(ask stream=width); h=$(ask stream=height); turn=$(ask stream_side_data=rotation)
+case "${turn#-}" in 90 | 270) t=$w; w=$h; h=$t ;; esac # phones store an upright clip sideways, with a note to turn it
+echo "info: ${w}x${h}, $(ask stream=r_frame_rate) fps, $(ask format=duration) s"
 grid() { if [ "$1" -gt "$2" ]; then echo "scale=400:-2,tile=5x8"; else echo "scale=190:-2,tile=10x4"; fi; } # wide frames need more room
 if [ "$mode" = overview ]; then
 	rm -f "$out"/overview_*.png # sheets of an earlier, longer video would mislead

@@ -3,7 +3,6 @@
 usage: python3 scripts/doctor.py
 """
 import importlib.util
-import json
 import os
 import pathlib
 import re
@@ -11,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from check_config import problems
+from check_config import load, problems
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 missing, notes = [], []
@@ -42,7 +41,7 @@ else:
 if not (ROOT / "node_modules" / "remotion").exists():
     missing.append("the packages: npm install")
 
-film = json.loads((ROOT / "film.json").read_text())
+film = load()
 wrong = problems(film)
 free = shutil.disk_usage(ROOT).free / 1e9
 if free < 10:
