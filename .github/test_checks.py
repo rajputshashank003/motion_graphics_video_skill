@@ -2,6 +2,7 @@
 
 usage: python3 .github/test_checks.py       (needs ffmpeg and numpy; takes well under a minute)
 """
+import http.server
 import json
 import os
 import pathlib
@@ -9,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -31,7 +33,7 @@ def loudness(path):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
 
 
-def clip(name, frames, sound=None, level=-14):
+def clip(name, frames, sound=None, level=-14, colours="bt709"):
     """gray frames and mono sound to a film; the sound is brought to `level` LUFS (None leaves it alone)"""
     path, wav = str(out / f"{name}.mp4"), str(out / f"{name}.wav")
     audio = []
@@ -39,7 +41,7 @@ def clip(name, frames, sound=None, level=-14):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_f32le", wav], input=sound.astype(np.float32).tobytes(), check=True)
         audio = ["-i", wav, "-af", f"volume={0 if level is None else level - loudness(wav)}dB", "-c:a", "aac", "-b:a", "256k"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *audio,
-                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", path], input=np.ascontiguousarray(frames).tobytes(), check=True)
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", "-x264-params", f"colormatrix={colours}", path], input=np.ascontiguousarray(frames).tobytes(), check=True)
     return path
 
 
@@ -47,6 +49,15 @@ def pan(steps):
     wide = texture(W + int(sum(steps)) + 8, H)
     x = np.concatenate([[0], np.cumsum(steps)]).astype(int)
     return np.stack([wide[:, i : i + W] for i in x[:N]])
+
+
+def title(steps):
+    """a few words on a flat ground, sliding"""
+    f, x = np.full((N, H, W), 12, np.uint8), 100 + np.cumsum(steps)[:N]
+    for i in range(N):
+        for k in range(12):
+            f[i, 252:288, x[i] + 30 * k : x[i] + 30 * k + 16] = 235
+    return f
 
 
 def bed():
@@ -76,12 +87,12 @@ def run(script, *args, cwd=None):
     return r.returncode, r.stdout + r.stderr
 
 
-def film(name, frames, sound=bed, args=(), level=-14):
-    return run("check_film.py", clip(name, frames, sound() if sound else None, level), *args)
+def film(name, frames, sound=bed, args=(), level=-14, colours="bt709"):
+    return run("check_film.py", clip(name, frames, sound() if sound else None, level, colours), *args)
 
 
-def camera(name, steps, args=()):
-    return run("cam_track.py", clip(name, pan(steps)), 0, SECONDS, *args)
+def camera(name, frames, args=(), start=0):
+    return run("cam_track.py", clip(name, frames), start, start + SECONDS, *args)
 
 
 def sync(name, seen, heard):
@@ -95,8 +106,43 @@ def config(change):
     (d / "scripts/check_config.py").write_text((SCRIPTS / "check_config.py").read_text())
     f = json.loads((SCRIPTS.parent / "film.json").read_text())
     change(f)
-    (d / "film.json").write_text(json.dumps(f))
+    (d / "film.json").write_text(json.dumps(f) if f else "{ no comma }")
     return run("check_config.py", cwd=d / "scripts")
+
+
+class Service(http.server.BaseHTTPRequestHandler):
+    """stands in for the voice service, on this computer only: it "hears" the words in the address"""
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        body = json.dumps({"words": [{"text": w, "start": i, "end": i + 1} for i, w in enumerate(HEARD[self.path.split("/")[1]].split())]}).encode()
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *_):
+        pass
+
+
+HEARD = {"right": "Your work lives in twelve different tabs Meet Your Product Ask one question and get the answer with its sources Fast Private Yours",
+         "wrong": "Your work lives in seven tabs Meet somebody else"}
+
+
+def voice(heard):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Service)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    env = {**os.environ, "ELEVENLABS_API_KEY": "made-up", "ELEVENLABS_API_BASE": f"http://127.0.0.1:{server.server_port}/{heard}"}
+    r = subprocess.run([sys.executable, str(SCRIPTS / "voice.py"), "verify", clip(f"voice-{heard}", good[:60], bed())], capture_output=True, text=True, env=env)
+    return r.returncode, r.stdout + r.stderr
+
+
+def sheet(turned):
+    """a tall clip as phones store it: sideways, with a note to turn it. Says the size of its contact sheet"""
+    flat, phone, d = clip("sideways", good[:60]), str(out / "phone.mp4"), out / "phone"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-display_rotation", "90"] if turned else []), "-i", flat, "-c", "copy", phone], check=True)
+    subprocess.run(["bash", str(SCRIPTS.parents[2] / "video-review/scripts/frames.sh"), phone, str(d), "overview"], check=True, capture_output=True)
+    size = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(d / "overview_01.png")], capture_output=True, text=True).stdout
+    return 0, size
 
 
 smooth, judder = [2] * N, [2, 2, 2, 5] * (N // 4)
@@ -120,9 +166,18 @@ CASES = [
     ("a plain card, on purpose", True, "no problems", lambda: film("card2", card, bed, ["--plain=3-4"])),
     ("the plain card allowed at the wrong time", False, "empty picture", lambda: film("card3", card, bed, ["--plain=0-1"])),
     ("far too quiet", False, "loudness", lambda: film("quiet", good, bed, level=-30)),
-    ("a smooth camera", True, "jumps 0", lambda: camera("smooth", smooth)),
-    ("a camera that stutters", False, "PROBLEM", lambda: camera("judder", judder)),
-    ("the same, with a higher limit", True, "", lambda: camera("judder2", judder, ["--max=500"])),
+    ("a smooth camera", True, "jumps 0", lambda: camera("smooth", good)),
+    ("a camera that stutters", False, "PROBLEM", lambda: camera("judder", pan(judder))),
+    ("the same, with a higher limit", True, "", lambda: camera("judder2", pan(judder), ["--max=500"])),
+    ("a title that slides smoothly", True, "jumps 0", lambda: camera("title", title(smooth))),
+    ("a title that stutters", False, "PROBLEM", lambda: camera("title2", title([1, 1, 1, 3] * (N // 4)))),
+    ("a picture with nothing to follow", False, "followed", lambda: camera("flat", np.full((N, H, W), 90, np.uint8))),
+    ("a camera check after the end", False, "nothing to measure", lambda: camera("after", good, start=50)),
+    ("SD colours in an HD film", False, "colours", lambda: film("sd", good, colours="smpte170m")),
+    ("a film that doesn't name its colours", False, "colours", lambda: film("untagged", good, colours="undef")),
+    ("a voice that says the script", True, "no problems", lambda: voice("right")),
+    ("a voice that says something else", False, "PROBLEM", lambda: voice("wrong")),
+    ("a phone clip stored sideways gets a tall sheet", True, "1900,", lambda: sheet(True)),
     ("keys on their letters", True, "", lambda: sync("keys", TIMES, TIMES)),
     ("keys 100 ms late", False, "PROBLEM", lambda: sync("late", TIMES, one_late)),
     ("even typing, one key late", False, "first", lambda: sync("even", even[:22], even[1:23])),
@@ -137,6 +192,13 @@ CASES = [
     ("a trailer of 10 seconds", False, "3 to 5", lambda: config(lambda f: f.update(trailer=[{"scene": "demo", "beat": 0, "beats": 14}, {"scene": "hook", "beat": 0, "beats": 6}]))),
     ("music that stops at an unknown scene", False, "gone", lambda: config(lambda f: f["music"].update(stop_before=["gone"]))),
     ("a voice line after the end", False, "l04", lambda: config(lambda f: f["voice"]["lines"][3].update(at=99))),
+    ("a film.json with a typing mistake", False, "can't be read", lambda: config(lambda f: f.clear())),
+    ("no trailer", False, "no trailer", lambda: config(lambda f: f.update(trailer=[]))),
+    ("a scene without a name", False, "no id", lambda: config(lambda f: f["scenes"].append({"name": "x", "beats": 4}))),
+    ("a stop before the first scene", False, "first scene", lambda: config(lambda f: f["music"].update(stop_before=["hook"]))),
+    ("a stop of unknown length", False, "stop_beats", lambda: config(lambda f: f["music"].pop("stop_beats"))),
+    ("chords as names", False, "MIDI", lambda: config(lambda f: f["music"].update(chords=["C", "Am"]))),
+    ("a voice line at a time in quotes", False, "l01", lambda: config(lambda f: f["voice"]["lines"][0].update(at="0.6"))),
     ("an unknown shape", False, "shape", lambda: config(lambda f: f.update(shape="round"))),
 ]
 

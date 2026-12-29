@@ -6,7 +6,7 @@
   python3 scripts/voice.py generate [id ...]      make public/vo/<id>.mp3 for each line in film.json; never remakes a file
   python3 scripts/voice.py place                  put the lines at their `at` times -> voiceover-master.wav + src/voice.json
   python3 scripts/voice.py take <audio> [at]      use one recorded take, starting at film second `at` (default 0.5)
-  python3 scripts/voice.py verify <film.mp4>      transcribe the finished mix and compare it with the script
+  python3 scripts/voice.py verify <film.mp4> [--need=95]      transcribe the finished mix; exits 1 if fewer words match the script
 
 Without a key `place` and `take` still work: word times are then spread evenly over each spoken stretch, which is good enough
 for ducking the music but not for word-by-word text. The key is read from ELEVENLABS_API_KEY or .env and never printed.
@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import uuid
@@ -71,6 +72,11 @@ def call(path, data=None, content_type="application/json", paid=False):
         print(f"  {why}, trying again")
         time.sleep(2 * (attempt + 1))
     sys.exit("gave up after 5 tries")
+
+
+def norm(word):
+    """only its letters, vowel signs and digits, in any language: "Don’t…" and "don't" are the same word"""
+    return "".join(c for c in unicodedata.normalize("NFKC", word).lower() if unicodedata.category(c)[0] in "LMN")
 
 
 def transcribe(path):
@@ -164,7 +170,7 @@ def put(track, x, at):
 
 
 def main():
-    cmd, args = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
+    cmd, args = (sys.argv[1] if len(sys.argv) > 1 else ""), [a for a in sys.argv[2:] if not a.startswith("--")]
     lines = VOICE["lines"]
     if cmd == "voices":
         for v in json.loads(call("/voices"))["voices"]:
@@ -210,7 +216,7 @@ def main():
         words = words_of(args[0], x, " ".join(l["text"] for l in lines))
         finish(track, [{**w, "start": w["start"] + at, "end": w["end"] + at} for w in words])
     elif cmd == "verify" and args:
-        norm = lambda s: "".join(c for c in s.lower() if c.isalnum() or ord(c) > 127)
+        need = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--need=")), 95) / 100
         want = [norm(w) for l in lines for w in l["text"].split() if norm(w)]
         heard = [norm(w["text"]) for w in transcribe(args[0]) if norm(w["text"])]
         m = difflib.SequenceMatcher(a=want, b=heard)
@@ -218,6 +224,9 @@ def main():
         for op, a, b, c, d in m.get_opcodes():
             if op != "equal":
                 print(f"  {op}: {want[a:b]} -> {heard[c:d]}")
+        if m.ratio() < need:
+            sys.exit(f"PROBLEM: {m.ratio():.0%} of the words match, wanted {need:.0%}: listen to the places above, then make those lines again or pass --need")
+        print("no problems found")
     else:
         sys.exit(__doc__)
 

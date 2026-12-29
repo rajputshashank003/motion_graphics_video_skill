@@ -12,6 +12,12 @@ def info(path):
     return int(d["width"]), int(d["height"]), float(num) / float(den), float(d["duration"])
 
 
+def matrix(path):
+    """the colour maths the film says it uses: bt709 for HD. "unknown" leaves every player to guess"""
+    cmd = ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_space", "-of", "default=nw=1:nk=1", str(path)]
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip() or "unknown"
+
+
 def gray(path, w, h, start=None, dur=None, crop=None):
     """the video as gray frames (n, h, w), optionally cut and cropped (w:h:x:y)"""
     cut = ([] if start is None else ["-ss", str(start)]) + ([] if dur is None else ["-t", str(dur)])

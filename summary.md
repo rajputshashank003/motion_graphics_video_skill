@@ -60,11 +60,11 @@ What this repository is, what each file is for, and what changed. Update it in t
 | `scripts/analyze_track.py`, `scripts/check_music.py` | Describe any track in numbers; find what is wrong with a score |
 | `scripts/voice.py` | Generate, place or take a voice; verify it in the mix |
 | `scripts/render_film.sh`, `scripts/rerender_part.py`, `scripts/patch_frames.py` | Whole film, some seconds, single frames |
-| `scripts/check_film.py`, `scripts/cam_track.py`, `scripts/sync_check.py` | Glitches and loudness, camera smoothness, key sounds. Each exits with an error when its limit is missed |
+| `scripts/check_film.py`, `scripts/cam_track.py`, `scripts/sync_check.py` | Colours, glitches and loudness, camera smoothness, key sounds. Each exits with an error when its limit is missed |
 
 ## The repository
 
-`AGENTS.md` is the way in for every agent; `CLAUDE.md` and `GEMINI.md` point to it. `README.md` is for people. Its "Examples" section links two published films; their pictures are `examples/clack.jpg` and `examples/costop.jpg`. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` make it a Claude Code plugin. `.github/pull_request_template.md`, `.github/workflows/checks.yml` and `.github/check_docs.py` keep pull requests in shape. `.github/test_checks.py` runs the film checks on good clips and on clips broken on purpose. `.github/ISSUE_TEMPLATE/` (`bug.yml`, `idea.yml`, `config.yml`) shapes issues. `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` are for people who take part. `LICENSE` is MIT.
+`AGENTS.md` is the way in for every agent; `CLAUDE.md` and `GEMINI.md` point to it. `README.md` is for people. Its "Examples" section links two published films; their pictures are `examples/clack.jpg` and `examples/costop.jpg`. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` make it a Claude Code plugin; it has no version number on purpose, so that every change on `main` reaches the people who installed it. `.github/pull_request_template.md`, `.github/workflows/checks.yml` and `.github/check_docs.py` keep pull requests in shape. `.github/test_checks.py` runs the film checks on good clips and on clips broken on purpose. `.github/ISSUE_TEMPLATE/` (`bug.yml`, `idea.yml`, `config.yml`) shapes issues. `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` are for people who take part. `LICENSE` is MIT.
 
 ## Known limits
 
@@ -75,6 +75,7 @@ What this repository is, what each file is for, and what changed. Update it in t
 
 ## Changes
 
+- **True colours, and checks that can't be fooled**: films are stored with HD colours, so a brand red stays that red; the trailer dips its music at the same words as the film; the camera check follows titles and logos, and says so when it could not measure; the voice check fails when the words are wrong and ignores punctuation; more mistakes in `film.json` are named before a render; phone clips get upright contact sheets; people who installed the plugin receive updates again.
 - **Stricter checks and a script check**: the user reads and changes the whole script before anything is built; camera and typing checks fail when their limit is missed; each key sound is paired with one letter; `film.json` is checked first; the trailer has the film's shape; tests with broken clips and a small render on every pull request; a buyer written for each film, a claims table, three ideas before the plan, one rule for scores.
 - **Examples**: two published launch films in the README, each with its style.
 - **Lessons from finished films**: a first frame that isn't empty, checks for phone size and muted viewing, answering each problem in order, holding everything but one thing still, saving the brand colour for the name.

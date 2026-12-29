@@ -4,12 +4,12 @@ You can't watch a film, but you can look at frames and measure the rest. Do all 
 
 | Check | How | Good |
 |---|---|---|
-| Size, gaps, glitches, loudness | `python3 scripts/check_film.py out/film.mp4` | "no problems found". A plain card or silence you meant: `--plain=12.5-13.2`, `--silent` |
+| Size, colours, gaps, glitches, loudness | `python3 scripts/check_film.py out/film.mp4` | "no problems found". A plain card or silence you meant: `--plain=12.5-13.2`, `--silent` |
 | Every scene looks right | Open **every** contact sheet it writes | No blank, cut-off or overlapping text |
-| Camera is smooth | `cam_track.py film.mp4 <a> <b>` on each moving stretch, up to 20 s at a time | 0-5 jumps in a push-in. Measure between cuts: they count as jumps, and so does a pointer crossing a nearly empty, still screen. Look before you raise `--max` |
+| Camera is smooth | `cam_track.py film.mp4 <a> <b>` on each moving stretch, up to 20 s at a time | 0-5 jumps in a push-in. Measure between cuts: they count as jumps, and so does a pointer crossing a nearly empty, still screen. Look before you raise `--max`. "Could be followed in only n%" means it saw too little to judge: that is not a pass |
 | Typing matches its sound | `sync_check.py film.mp4 <a> <b> <x y w h>` | 95% within 25 ms, no key without a sound, no sound without a key |
 | Music does its job | `python3 scripts/check_music.py` | "no problems found", and the user has listened |
-| Voice says the script | `python3 scripts/voice.py verify out/film.mp4` | 95% or more; read each difference |
+| Voice says the script | `python3 scripts/voice.py verify out/film.mp4` | 95% or more, or it exits with an error; read each difference |
 | Fast moments | `ffmpeg -ss 11 -t 0.7 -i film.mp4 -vf "scale=480:-1,tile=6x7" -frames:v 1 zoom.png` | Each frame makes sense |
 | It opens on something | `ffmpeg -i film.mp4 -vf "fps=4,scale=480:-1,tile=4x1" -frames:v 1 open.png` | The first picture already shows the subject or words |
 | It reads on a phone | `ffmpeg -ss 11 -i film.mp4 -frames:v 1 -vf scale=380:-2 phone.png` for each key scene, seen at actual size | The headline and the one UI detail that matters can be read; if not, push in closer |

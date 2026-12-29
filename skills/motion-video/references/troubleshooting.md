@@ -24,6 +24,7 @@
 | A replayed page shows animations at their end in the first frame | The compositor draws paused animations by itself | `replay()` writes the values into plain styles; if you drive animations yourself, do the same |
 | Letters show as boxes or in a plain font | The template loads Latin letters only | Add the script's subset or Noto font in `kit.tsx` |
 | The user's music was replaced | `npm run audio` composed over it | Set `music.style` to `own` |
+| Brand colours look wrong in the finished film (a red turns orange) | It was stored with old SD colours, Remotion's default | `Config.setColorSpace('bt709')` in `remotion.config.ts`; `check_film.py` fails without it |
 | Colours differ between recordings | The theme follows the system | Set `colorScheme` in `film_page()` |
 | An overlay draws in the middle of a scene but not at its start | State depends on earlier frames | Make it a function of `t` |
 | `inputRange must be strictly monotonically increasing` | Two keyframes at one time | Use `ramp()`, which allows it, or move one |

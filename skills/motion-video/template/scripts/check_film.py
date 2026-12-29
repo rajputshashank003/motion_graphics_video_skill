@@ -1,4 +1,4 @@
-"""Checks a rendered film: size, black gaps, glitched frames, loudness and peak. Also writes contact sheets to look at.
+"""Checks a rendered film: size, colours, black gaps, glitched frames, loudness and peak. Also writes contact sheets to look at.
 
 usage: python3 scripts/check_film.py out/film.mp4 [--plain=12.5-13.2] [--silent]        (exits 1 if something is wrong)
 --plain allows an empty picture you meant, such as a plain colour card (repeat it for more), and --silent a film without sound.
@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-from probe import gray, info
+from probe import gray, info, matrix
 
 args = [v for v in sys.argv[1:] if not v.startswith("--")]
 if len(args) != 1:
@@ -21,6 +21,8 @@ plain = [tuple(map(float, v.split("=")[1].split("-"))) for v in sys.argv if v.st
 w, h, fps, dur = info(film)
 bad = []
 print(f"{film.name}: {w}x{h}, {fps:g} fps, {dur:.2f} s")
+if matrix(film) != "bt709":  # players then guess, and a red of e5342b is shown as f34428
+    bad.append(f"the film's colours are stored as \"{matrix(film)}\", wanted bt709: brand colours will look wrong. Set Config.setColorSpace('bt709') in remotion.config.ts and render again")
 
 f = gray(film, 96, 96)
 mean = f.mean(axis=(1, 2))
